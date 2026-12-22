@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Bazzite gaming setup tutorials</title>
+<meta name="description" content="Step-by-step guides for instant replay, Steam clips, Resilio sync and Vibe Hub on a Bazzite gaming laptop. Pick only what you need.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234db3ff'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07111f; --bg2:#0b1a2e; --card:#0e2038; --line:#1c3556; --text:#e8f1fb; --muted:#9bb3cf;
+  --accent:#4db3ff; --accent-ink:#04121f; --code:#061220; --ok:#46d19a; --warn:#ffb347; --bad:#ff7a7a;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f3f8ff; --bg2:#e8f1fc; --card:#ffffff; --line:#cfe0f3; --text:#0d2038; --muted:#4a6382;
+    --accent:#0a74d6; --accent-ink:#ffffff; --code:#0d2038; --ok:#0c8a5b; --warn:#a85d00; --bad:#b3261e;
+    --shadow:0 10px 30px rgba(20,60,110,.12);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,var(--bg2),var(--bg));background-color:var(--bg);color:var(--text);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;min-height:100vh}
+a{color:var(--accent)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+p code,li code,summary code,td code{background:color-mix(in srgb,var(--accent) 14%,transparent);padding:.1em .4em;border-radius:6px}
+.top{padding:22px 16px 8px;max-width:1100px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(1.5rem,4.5vw,2.2rem);letter-spacing:-.01em}
+.top p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.layout{max-width:1100px;margin:0 auto;padding:0 16px 64px;display:block}
+.tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:5;padding:12px 0;margin:0 -16px;padding-left:16px;padding-right:16px;
+  background:linear-gradient(var(--bg) 70%,transparent);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;
+  font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 4px 18px color-mix(in srgb,var(--accent) 45%,transparent)}
+.tab:focus-visible,.copy:focus-visible,summary:focus-visible,a:focus-visible,.card-link:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.panel{display:block;padding-top:6px}
+.js .panel{display:none}
+.js .panel.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .panel.on{animation:none}html{scroll-behavior:auto}}
+h2{font-size:clamp(1.4rem,3.6vw,1.9rem);margin:.4em 0 .2em;letter-spacing:-.01em}
+h3{font-size:1.12rem;margin:1.6em 0 .4em}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch;margin:.2em 0 1em}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:.6em 0 1.2em}
+.badge{font-size:.82rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.badge.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.badge.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--line))}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:1em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.card h3{margin:.1em 0 .3em}
+.card p{margin:.2em 0 .8em;color:var(--muted)}
+.card-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.steps{list-style:none;counter-reset:s;padding:0;margin:1em 0}
+.steps>li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 6px 58px;margin:0 0 12px}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+  display:grid;place-items:center;font-weight:800}
+.steps>li>h3{margin:.05em 0 .35em}
+.code{display:flex;flex-direction:column;margin:.6em 0 1em;background:var(--code);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.code pre{order:2;margin:0;padding:12px 14px 14px;color:#d6e7fb;overflow-x:auto}
+.code pre code,.code pre code *{background:none!important;padding:0!important;border-radius:0!important;white-space:pre}
+.copy{order:1;align-self:flex-end;margin:8px 8px 0;min-height:36px;min-width:72px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+.copy.done{background:var(--ok);color:#04140d;border-color:var(--ok)}
+.note,.warn,.untested{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card));padding:10px 14px;border-radius:0 12px 12px 0;margin:1em 0}
+.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--card))}
+.untested{border-color:var(--muted);background:var(--card);color:var(--muted)}
+.note>:first-child,.warn>:first-child,.untested>:first-child{margin-top:0}.note>:last-child,.warn>:last-child,.untested>:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;margin:1em 0;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:.6em 0}
+summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:44px}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details>:last-child{margin-bottom:14px}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.9rem}
+@media (min-width:900px){
+  .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start}
+  .tabs{flex-direction:column;overflow:visible;top:16px;margin:0;padding:8px 0;background:none;gap:8px}
+  .tab{border-radius:14px;justify-content:flex-start;padding:0 16px;min-height:48px}
+  .panel{max-width:780px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Bazzite gaming setup</h1>
+  <p>Step-by-step guides for a Linux gaming laptop. Every part works on its own: install only what you need.</p>
+</header>
+
+<div class="layout">
+<nav class="tabs" role="tablist" aria-label="Guides">
+  <button class="tab" role="tab" id="tab-start" aria-controls="start" aria-selected="true" type="button">Start here</button>
+  <button class="tab" role="tab" id="tab-replay" aria-controls="replay" aria-selected="false" type="button">Instant replay</button>
+  <button class="tab" role="tab" id="tab-clips" aria-controls="clips" aria-selected="false" type="button">Steam clips</button>
+  <button class="tab" role="tab" id="tab-sync" aria-controls="sync" aria-selected="false" type="button">Sync to phone</button>
+  <button class="tab" role="tab" id="tab-hub" aria-controls="hub" aria-selected="false" type="button">Vibe Hub</button>
+  <button class="tab" role="tab" id="tab-remotepc" aria-controls="remotepc" aria-selected="false" type="button">RemotePc</button>
+</nav>
+
+<main>
+<!-- ============================ START ============================ -->
+<section class="panel on" id="start" role="tabpanel" aria-labelledby="tab-start" tabindex="-1">
+  <h2>Pick what you need</h2>
+  <p class="lead">Each guide is separate. Open one, follow its steps, and ignore the rest. Commands go in a terminal (Konsole on Bazzite). Tap <b>Copy</b> next to a command, then paste it.</p>
+  <div class="badges">
+    <span class="badge ok">Tested on one Bazzite laptop (Nvidia)</span>
+    <span class="badge ok">Desktop mode and Gaming Mode</span>
+    <span class="badge warn">Things marked "untested" were not tried on real hardware</span>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h3>Instant replay</h3><p>Keeps the last 5 or 10 minutes of your game. Press save, get one <code>.mp4</code>.</p><button class="card-link" data-go="replay" type="button">Open guide</button></div>
+    <div class="card"><h3>Steam clips</h3><p>Turns Steam's clip folders into plain <code>.mp4</code> files in one folder, by themselves.</p><button class="card-link" data-go="clips" type="button">Open guide</button></div>
+    <div class="card"><h3>Sync to phone</h3><p>Resilio Sync keeps your clips folder on your phone. No size limit. Starts at boot.</p><button class="card-link" data-go="sync" type="button">Open guide</button></div>
+    <div class="card"><h3>Vibe Hub</h3><p>A page on your phone with one <b>Pull</b> button per code project on your laptop.</p><button class="card-link" data-go="hub" type="button">Open guide</button></div>
+    <div class="card"><h3>RemotePc</h3><p>Control a <b>Windows</b> PC from your phone. Lives in its own project.</p><button class="card-link" data-go="remotepc" type="button">Open guide</button></div>
+  </div>
+
+  <h3>Or install it all with one command</h3>
+  <p>It asks <b>yes or no</b> before each part, so you can skip what you do not want.</p>
+  <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/tutorials
+cd tutorials
+bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
+
+  <h3>Safety</h3>
+  <ul>
+    <li>Nothing here uses an outside server. Your clips stay on your devices.</li>
+    <li>Read a script before you run it. They are short, and they only touch your own home folder and your own user services. <b>No script needs root</b> (one optional step asks for your password to start things at boot).</li>
+    <li>The Vibe Hub pairing link contains a secret key. Do not post it or share a screenshot of the address bar.</li>
+  </ul>
+
+  <h3>Known limits</h3>
+  <ul>
+    <li>Controller buttons mapped to keys (F5 to F8) <b>did not work in Steam Gaming Mode</b> when tested. Save from your phone, a desktop icon, or the terminal.</li>
+    <li>Tested on Nvidia only. AMD and Intel are <i>untested</i>.</li>
+    <li>Steam's share button refuses files over 100 MB. Use sync instead.</li>
+  </ul>
+</section>
+
+<!-- ============================ REPLAY ============================ -->
+<section class="panel" id="replay" role="tabpanel" aria-labelledby="tab-replay" tabindex="-1">
+  <h2>Instant replay</h2>
+  <p class="lead">A recorder that always keeps the last few minutes of your screen. When something cool happens you press save, and the last 30 seconds, 1 minute, 5 minutes or 10 minutes become one <code>.mp4</code>. Same idea as ShadowPlay on Windows.</p>
+  <div class="badges"><span class="badge ok">Desktop mode</span><span class="badge ok">Gaming Mode</span><span class="badge">Needs Flatpak (built into Bazzite)</span></div>
+
+  <ol class="steps">
+    <li><h3>Get the files</h3>
+      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/tutorials
+cd tutorials/replay</code></pre><button class="copy" type="button">Copy</button></div></li>
+    <li><h3>Install</h3>
+      <p>It installs the free recorder app <b>GPU Screen Recorder</b>, starts it as a background service, and asks if it should also start at boot.</p>
+      <div class="code"><pre><code>bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>Add <code>--yes</code> to skip the questions.</p></li>
+    <li><h3>Save a clip</h3>
+      <p>Pick whatever suits you. Clips land in <code>~/Videos/Clips</code>.</p>
+      <p><b>Simplest: a terminal command</b> (30, 60, 300 or 600 seconds)</p>
+      <div class="code"><pre><code>bash ~/.local/share/instant-replay/save.sh 60</code></pre><button class="copy" type="button">Copy</button></div>
+      <p><b>Desktop icons</b> (click to save 30 sec, 1 min, 5 min or 10 min)</p>
+      <div class="code"><pre><code>bash ~/.local/share/instant-replay/shortcuts.sh --icons</code></pre><button class="copy" type="button">Copy</button></div>
+      <p><b>Keyboard keys</b> (KDE Plasma, Desktop mode)</p>
+      <div class="scroll"><table><thead><tr><th>Key</th><th>Saves the last</th></tr></thead><tbody>
+        <tr><td><code>F7</code></td><td>30 seconds</td></tr>
+        <tr><td><code>F5</code></td><td>1 minute</td></tr>
+        <tr><td><code>F8</code></td><td>5 minutes</td></tr>
+        <tr><td><code>F6</code></td><td>10 minutes</td></tr></tbody></table></div>
+      <div class="code"><pre><code>bash ~/.local/share/instant-replay/shortcuts.sh --keys</code></pre><button class="copy" type="button">Copy</button></div>
+      <div class="warn"><p>A plain <code>F5</code> is taken from <b>every</b> program (a browser can no longer reload). To avoid that, add a prefix:</p>
+        <div class="code"><pre><code>bash ~/.local/share/instant-replay/shortcuts.sh --keys Ctrl+Alt+</code></pre><button class="copy" type="button">Copy</button></div>
+        <p>Then the keys are <code>Ctrl+Alt+F5</code> to <code>Ctrl+Alt+F8</code>.</p></div>
+      <p class="untested">Keys are <b>untested</b> on your system. Log out and back in after setting them. If a key does nothing, add it by hand: System Settings, Keyboard, Shortcuts, <b>Add New, Command</b>, and type <code>bash ~/.local/share/instant-replay/save.sh 60</code> for example. The script prints the full list.</p></li>
+    <li><h3>10 minutes for a long fight (optional)</h3>
+      <p>The recorder keeps 5 minutes by default. 10 minutes uses more RAM and lowers the quality one step, and the recorder restarts, so the minutes saved so far are lost.</p>
+      <div class="code"><pre><code>bash ~/.local/share/instant-replay/set-length.sh 600</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>Back to normal:</p>
+      <div class="code"><pre><code>bash ~/.local/share/instant-replay/set-length.sh 300</code></pre><button class="copy" type="button">Copy</button></div></li>
+  </ol>
+
+  <h3>Check that it works</h3>
+  <div class="code"><pre><code>bash install.sh --status</code></pre><button class="copy" type="button">Copy</button></div>
+  <p>It should print <code>enabled</code> and <code>active</code>. If not, run <code>bash install.sh --doctor</code> and read the last lines.</p>
+
+  <h3>If something goes wrong</h3>
+  <details><summary>The recorder quits at once in Gaming Mode</summary>
+    <p>Message: <code>failed to connect to the Wayland server</code>. Gaming Mode has no screen connection called <code>wayland-0</code>, it uses <code>gamescope-0</code>. The included <code>replay-run.sh</code> picks the right one. Run <code>bash install.sh</code> again to update it.</p></details>
+  <details><summary>Nothing was saved</summary>
+    <p>The recorder must be running. Check with <code>bash install.sh --status</code>. The save also fails if you save right after (re)starting, because the buffer is empty.</p></details>
+  <details><summary>I want to use controller buttons</summary>
+    <p>We tested this in Gaming Mode: no key and no gamepad reached a program reading <code>/dev/input</code>, even with Steam Input on. Use an icon, the terminal, or your phone through <a href="#hub" data-go="hub">Vibe Hub</a>.</p></details>
+
+  <h3>Undo</h3>
+  <div class="code"><pre><code>bash install.sh --remove
+bash ~/.local/share/instant-replay/shortcuts.sh --remove</code></pre><button class="copy" type="button">Copy</button></div>
+  <p>Your <code>.mp4</code> files stay.</p>
+  <div class="note"><p>If you also use Vibe Hub's own <b>Record</b> tab, use <b>its</b> installer for the recorder instead of this one. Running both starts two recorders.</p></div>
+</section>
+
+<!-- ============================ STEAM CLIPS ============================ -->
+<section class="panel" id="clips" role="tabpanel" aria-labelledby="tab-clips" tabindex="-1">
+  <h2>Steam clips to one folder</h2>
+  <p class="lead">Steam saves a clip as a folder of small video pieces, which phones and photo apps cannot open. This turns every new clip into <b>one normal <code>.mp4</code></b> in <code>~/Videos/Clips</code>, by itself, every couple of minutes. No re-encoding, so it is fast and loses no quality.</p>
+  <div class="badges"><span class="badge">Needs ffmpeg (Bazzite has it)</span><span class="badge ok">No root</span></div>
+  <ol class="steps">
+    <li><h3>Get the files</h3>
+      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/tutorials
+cd tutorials/steam-clips</code></pre><button class="copy" type="button">Copy</button></div></li>
+    <li><h3>Install</h3>
+      <p>It asks whether to <b>delete Steam's original clip folders</b> after the <code>.mp4</code> is made. The default is <b>no</b>: your originals are kept.</p>
+      <div class="code"><pre><code>bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>To delete the originals without being asked:</p>
+      <div class="code"><pre><code>bash install.sh --delete-originals</code></pre><button class="copy" type="button">Copy</button></div></li>
+    <li><h3>Make a clip in Steam</h3>
+      <p>Use Steam's own clip button as usual. Within a couple of minutes a file like <code>Game_Name_20260101_120000.mp4</code> appears in <code>~/Videos/Clips</code>.</p>
+      <p>Want it now?</p>
+      <div class="code"><pre><code>bash install.sh --now</code></pre><button class="copy" type="button">Copy</button></div></li>
+  </ol>
+  <div class="note"><p>A clip you delete is <b>not</b> made again. Steam may still be writing a clip, so one that changed in the last 45 seconds is skipped until the next round.</p></div>
+  <h3>If something goes wrong</h3>
+  <details><summary>No <code>.mp4</code> appears</summary>
+    <div class="code"><pre><code>bash install.sh --doctor</code></pre><button class="copy" type="button">Copy</button></div>
+    <p>It lists the clips Steam made, whether ffmpeg exists, and any clip that failed (a failed clip is tried again after 20 minutes).</p></details>
+  <h3>Undo</h3>
+  <div class="code"><pre><code>bash install.sh --remove</code></pre><button class="copy" type="button">Copy</button></div>
+  <p>Your <code>.mp4</code> files stay.</p>
+</section>
+
+<!-- ============================ SYNC ============================ -->
+<section class="panel" id="sync" role="tabpanel" aria-labelledby="tab-sync" tabindex="-1">
+  <h2>Sync clips to your phone</h2>
+  <p class="lead"><b>Resilio Sync</b> (free Home version) keeps a folder identical on two devices. Point it at <code>~/Videos/Clips</code> and every new clip shows up on your phone, with <b>no 100 MB limit</b> like Steam's share button. This guide installs it and starts it at boot, also in Gaming Mode.</p>
+  <ol class="steps">
+    <li><h3>Get the files</h3>
+      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/tutorials
+cd tutorials/sync</code></pre><button class="copy" type="button">Copy</button></div></li>
+    <li><h3>Install</h3>
+      <p>Downloads Resilio from its own website, runs it as a background service of your user, and turns on <i>linger</i> so it starts at boot. It may ask for your password once for that last part.</p>
+      <div class="code"><pre><code>bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
+      <p class="untested">The download link is <b>untested</b> from here. If the download fails, get the Linux x64 <code>.tar.gz</code> from Resilio's website by hand and run:</p>
+      <div class="code"><pre><code>bash install.sh --tarball ~/Downloads/resilio-sync_x64.tar.gz</code></pre><button class="copy" type="button">Copy</button></div></li>
+    <li><h3>Finish once, in Desktop mode</h3>
+      <p>Open this address in a browser on the laptop, create your Resilio account, and add the folder <code>~/Videos/Clips</code>:</p>
+      <div class="code"><pre><code>http://localhost:8888/gui/</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>Then install <b>Resilio Sync</b> on your phone and connect it to that folder with the link or QR code Resilio shows.</p></li>
+    <li><h3>Check</h3>
+      <div class="code"><pre><code>bash install.sh --status</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>It should print <code>enabled</code>, <code>active</code> and <code>Linger=yes</code>.</p></li>
+  </ol>
+  <div class="note"><p>Deleting a clip on one side can delete it on the other, depending on your Resilio folder settings. Check them before you clean up.</p></div>
+  <h3>Undo</h3>
+  <div class="code"><pre><code>bash install.sh --remove</code></pre><button class="copy" type="button">Copy</button></div>
+  <p>Your synced files stay.</p>
+</section>
+
+<!-- ============================ VIBE HUB ============================ -->
+<section class="panel" id="hub" role="tabpanel" aria-labelledby="tab-hub" tabindex="-1">
+  <h2>Vibe Hub</h2>
+  <p class="lead">A small page that runs on your laptop. Open it on your phone and it lists every Git project in your <code>Documents/GitHub</code> folder with a <b>Pull</b> button each, so what you coded on your phone lands on the laptop. It only runs <code>git pull --ff-only</code>, so it never overwrites unsaved work.</p>
+  <div class="badges"><span class="badge">Needs git, Node.js 20+</span><span class="badge">Needs Tailscale on laptop and phone</span></div>
+  <ol class="steps">
+    <li><h3>Get the files and install</h3>
+      <p>On Bazzite, Node.js comes from Homebrew: <code>brew install node</code>. Then:</p>
+      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/tutorials
+cd tutorials/vibe-hub
+bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>This downloads Vibe Hub, makes it <b>start with the laptop</b> (also in Gaming Mode), and puts a <b>Vibe Hub</b> icon on the desktop. It asks for your password once, to start before you log in.</p></li>
+    <li><h3>Open it on the laptop</h3>
+      <p>Click the <b>Vibe Hub</b> icon. It opens in the laptop's own browser, no Tailscale needed.</p></li>
+    <li><h3>Add your phone</h3>
+      <p>Install <b>Tailscale</b> on the phone and the laptop and sign in to the same account. In the Hub open <b>Settings, Phones</b> and follow the link or QR code to pair the phone.</p></li>
+    <li><h3>Update later</h3>
+      <p>Tap <b>Update &amp; restart</b> in the Hub, or run the install command again.</p></li>
+  </ol>
+  <div class="warn"><p><b>Keep the pairing link secret.</b> It contains a key to your laptop. Do not post it or share a screenshot of the address bar. The page is reachable only over your Tailscale network, not from the open internet.</p></div>
+  <p class="untested">Tested on one laptop. The installer has not been run on other Linux systems.</p>
+  <h3>Undo</h3>
+  <div class="code"><pre><code>systemctl --user disable --now vibehub.service
+rm ~/.config/systemd/user/vibehub.service</code></pre><button class="copy" type="button">Copy</button></div>
+  <p>Then delete the <code>vibe-hub</code> folder and the desktop icon if you like.</p>
+</section>
+
+<!-- ============================ REMOTEPC ============================ -->
+<section class="panel" id="remotepc" role="tabpanel" aria-labelledby="tab-remotepc" tabindex="-1">
+  <h2>RemotePc</h2>
+  <p class="lead"><b>Control a Windows PC from your phone</b>: lock it, turn the screen off, restart it, open Steam and start a game, change the volume. It is a separate project with its own installer.</p>
+  <div class="badges"><span class="badge warn">Windows only</span><span class="badge">Needs Tailscale on PC and phone</span></div>
+  <ol class="steps">
+    <li><h3>Open its page</h3>
+      <p><a href="https://github.com/Aswinksanthosh/RemotePc" rel="noopener">github.com/Aswinksanthosh/RemotePc</a>. It has screenshots, a demo and the full steps.</p></li>
+    <li><h3>Install on the Windows PC</h3>
+      <p>Download or clone the project and double-click <code>Install.cmd</code>. Follow its README for pairing your phone and setting a PIN.</p></li>
+  </ol>
+  <div class="note"><p>On a Bazzite laptop you do not need this. Use <a href="#replay" data-go="replay">Instant replay</a> and <a href="#hub" data-go="hub">Vibe Hub</a> instead.</p></div>
+</section>
+</main>
+</div>
+
+<footer>MIT licence. Tested on one Bazzite laptop; your hardware may differ. <a href="https://github.com/Aswinksanthosh/tutorials" rel="noopener">Source on GitHub</a>.</footer>
+
+<script>
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  function idOf(tab) { return tab.getAttribute('aria-controls'); }
+  function show(id, focusTab) {
+    var found = false;
+    tabs.forEach(function (t) {
+      var on = idOf(t) === id;
+      found = found || on;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on) {
+        if (focusTab) t.focus();
+        if (t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center' });
+      }
+    });
+    if (!found) return show('start', focusTab);
+    panels.forEach(function (p) { p.classList.toggle('on', p.id === id); });
+  }
+  function go(id, push) {
+    show(id, false);
+    if (push && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    window.scrollTo(0, 0);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { go(idOf(t), true); });
+    t.addEventListener('keydown', function (e) {
+      var n = tabs.length, j = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i + n - 1) % n;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = n - 1;
+      if (j >= 0) { e.preventDefault(); show(idOf(tabs[j]), true); history.replaceState(null, '', '#' + idOf(tabs[j])); }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (el) { e.preventDefault(); go(el.getAttribute('data-go'), true); }
+  });
+  window.addEventListener('popstate', function () { show(location.hash.slice(1) || 'start', false); });
+  show(location.hash.slice(1) || 'start', false);
+
+  // copy buttons: the clipboard may be blocked on plain http pages, so there is a fallback that selects the text
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.copy') : null;
+    if (!b) return;
+    var code = b.parentNode.querySelector('code');
+    var text = code ? code.textContent : '';
+    function done(ok) {
+      b.textContent = ok ? 'Copied' : 'Select it';
+      b.classList.toggle('done', ok);
+      if (!ok) { var r = document.createRange(); r.selectNodeContents(code); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+      setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.setAttribute('aria-label', 'Copy this command'); });
+})();
+</script>
+</body>
+</html>

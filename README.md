@@ -1,0 +1,25 @@
+# Tutorials
+
+Step-by-step setup guides for a Bazzite gaming laptop. Every part works on its own: install only what you need.
+
+**Read it as a web page (phone and laptop): https://aswinksanthosh.github.io/Tutorials/**
+
+Or open [SETUP.md](SETUP.md) here on GitHub.
+
+| Part | Page |
+|---|---|
+| Instant replay | [https://aswinksanthosh.github.io/Tutorials/#replay](https://aswinksanthosh.github.io/Tutorials/#replay) |
+| Steam clips to one folder | [https://aswinksanthosh.github.io/Tutorials/#clips](https://aswinksanthosh.github.io/Tutorials/#clips) |
+| Sync clips to your phone | [https://aswinksanthosh.github.io/Tutorials/#sync](https://aswinksanthosh.github.io/Tutorials/#sync) |
+| Vibe Hub | [https://aswinksanthosh.github.io/Tutorials/#hub](https://aswinksanthosh.github.io/Tutorials/#hub) |
+| RemotePc (Windows) | [https://aswinksanthosh.github.io/Tutorials/#remotepc](https://aswinksanthosh.github.io/Tutorials/#remotepc) |
+
+Install everything, with a yes/no question for each part:
+
+```bash
+git clone https://github.com/Aswinksanthosh/Tutorials
+cd Tutorials
+bash install.sh
+```
+
+MIT licence. Tested on one Bazzite laptop (Nvidia); your hardware may differ.
