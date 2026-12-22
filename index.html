@@ -34,16 +34,32 @@ p code,li code,summary code,td code{background:color-mix(in srgb,var(--accent) 1
 .tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:5;padding:12px 0;margin:0 -16px;padding-left:16px;padding-right:16px;
   background:linear-gradient(var(--bg) 70%,transparent);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;
+.tab{text-decoration:none;flex:0 0 auto;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;
   font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .tab:hover{border-color:var(--accent)}
-.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 4px 18px color-mix(in srgb,var(--accent) 45%,transparent)}
+.tab[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 4px 18px color-mix(in srgb,var(--accent) 45%,transparent)}
 .tab:focus-visible,.copy:focus-visible,summary:focus-visible,a:focus-visible,.card-link:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
-.panel{display:block;padding-top:6px}
-.js .panel{display:none}
-.js .panel.on{display:block;animation:in .25s ease}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.js .panel.on{animation:none}html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+.panel{padding:30px 0 10px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.panel#start{border-top:0;padding-top:10px}
+.guide-tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.pick{display:none}.js .pick{display:block}
+.pick label{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;background:var(--bg)}
+.pick label:hover{border-color:var(--accent)}
+.pick input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+.pick .sub{display:block;color:var(--muted);font-size:.92rem}
+.pickbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#filtered{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 0;padding:10px 14px;border:1px solid var(--warn);border-radius:12px;background:color-mix(in srgb,var(--warn) 12%,var(--card))}
+#filtered.on{display:flex}
+#totop{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--accent);color:var(--accent-ink);font-size:1.3rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow);display:none;z-index:6}
+#totop.on{display:block}
+.hero h1{background:linear-gradient(90deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;color:var(--muted);font-size:.95rem}
+.stats b{color:var(--text)}
 h2{font-size:clamp(1.4rem,3.6vw,1.9rem);margin:.4em 0 .2em;letter-spacing:-.01em}
 h3{font-size:1.12rem;margin:1.6em 0 .4em}
 .lead{font-size:1.08rem;color:var(--muted);max-width:62ch;margin:.2em 0 1em}
@@ -67,8 +83,8 @@ h3{font-size:1.12rem;margin:1.6em 0 .4em}
 .copy{order:1;align-self:flex-end;margin:8px 8px 0;min-height:36px;min-width:72px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
 .copy:hover{border-color:var(--accent)}
 .copy.done{background:var(--ok);color:#04140d;border-color:var(--ok)}
-.note,.warn,.untested{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card));padding:10px 14px;border-radius:0 12px 12px 0;margin:1em 0}
-.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--card))}
+.note,.warn:not(.badge),.untested{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card));padding:10px 14px;border-radius:0 12px 12px 0;margin:1em 0}
+.warn:not(.badge){border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--card))}
 .untested{border-color:var(--muted);background:var(--card);color:var(--muted)}
 .note>:first-child,.warn>:first-child,.untested>:first-child{margin-top:0}.note>:last-child,.warn>:last-child,.untested>:last-child{margin-bottom:0}
 table{width:100%;border-collapse:collapse;margin:1em 0;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
@@ -85,50 +101,65 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start}
   .tabs{flex-direction:column;overflow:visible;top:16px;margin:0;padding:8px 0;background:none;gap:8px}
   .tab{border-radius:14px;justify-content:flex-start;padding:0 16px;min-height:48px}
-  .panel{max-width:780px}
+  main{max-width:780px}.panel{scroll-margin-top:16px}
 }
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top hero">
   <h1>Bazzite gaming setup</h1>
   <p>Step-by-step guides for a Linux gaming laptop. Every part works on its own: install only what you need.</p>
 </header>
 
 <div class="layout">
-<nav class="tabs" role="tablist" aria-label="Guides">
-  <button class="tab" role="tab" id="tab-start" aria-controls="start" aria-selected="true" type="button">Start here</button>
-  <button class="tab" role="tab" id="tab-replay" aria-controls="replay" aria-selected="false" type="button">Instant replay</button>
-  <button class="tab" role="tab" id="tab-clips" aria-controls="clips" aria-selected="false" type="button">Steam clips</button>
-  <button class="tab" role="tab" id="tab-sync" aria-controls="sync" aria-selected="false" type="button">Sync to phone</button>
-  <button class="tab" role="tab" id="tab-hub" aria-controls="hub" aria-selected="false" type="button">Vibe Hub</button>
-  <button class="tab" role="tab" id="tab-remotepc" aria-controls="remotepc" aria-selected="false" type="button">RemotePc</button>
+<nav class="tabs" aria-label="Jump to a guide">
+  <a class="tab" href="#start" data-nav="start">Overview</a>
+  <a class="tab" href="#replay" data-nav="replay">Instant replay</a>
+  <a class="tab" href="#clips" data-nav="clips">Steam clips</a>
+  <a class="tab" href="#sync" data-nav="sync">Sync to phone</a>
+  <a class="tab" href="#hub" data-nav="hub">Vibe Hub</a>
+  <a class="tab" href="#remotepc" data-nav="remotepc">RemotePc</a>
 </nav>
 
 <main>
 <!-- ============================ START ============================ -->
-<section class="panel on" id="start" role="tabpanel" aria-labelledby="tab-start" tabindex="-1">
-  <h2>Pick what you need</h2>
-  <p class="lead">Each guide is separate. Open one, follow its steps, and ignore the rest. Commands go in a terminal (Konsole on Bazzite). Tap <b>Copy</b> next to a command, then paste it.</p>
+<section class="panel" id="start">
+  <h2>Everything on one page</h2>
+  <p class="lead">Scroll down for every guide, or jump with the menu. Each guide works on its own, so skip the ones you do not need. Commands go in a terminal (Konsole on Bazzite): tap <b>Copy</b>, then paste.</p>
   <div class="badges">
     <span class="badge ok">Tested on one Bazzite laptop (Nvidia)</span>
     <span class="badge ok">Desktop mode and Gaming Mode</span>
-    <span class="badge warn">Things marked "untested" were not tried on real hardware</span>
+    <span class="badge warn">"Untested" = not tried on real hardware</span>
   </div>
+  <div id="filtered"><span id="filtered-text"></span><button class="btn main" type="button" id="showall">Show all guides</button></div>
 
   <div class="cards">
-    <div class="card"><h3>Instant replay</h3><p>Keeps the last 5 or 10 minutes of your game. Press save, get one <code>.mp4</code>.</p><button class="card-link" data-go="replay" type="button">Open guide</button></div>
-    <div class="card"><h3>Steam clips</h3><p>Turns Steam's clip folders into plain <code>.mp4</code> files in one folder, by themselves.</p><button class="card-link" data-go="clips" type="button">Open guide</button></div>
-    <div class="card"><h3>Sync to phone</h3><p>Resilio Sync keeps your clips folder on your phone. No size limit. Starts at boot.</p><button class="card-link" data-go="sync" type="button">Open guide</button></div>
-    <div class="card"><h3>Vibe Hub</h3><p>A page on your phone with one <b>Pull</b> button per code project on your laptop.</p><button class="card-link" data-go="hub" type="button">Open guide</button></div>
-    <div class="card"><h3>RemotePc</h3><p>Control a <b>Windows</b> PC from your phone. Lives in its own project.</p><button class="card-link" data-go="remotepc" type="button">Open guide</button></div>
+    <div class="card"><h3>Instant replay</h3><p>Keeps the last 5 or 10 minutes of your game. Press save, get one <code>.mp4</code>.</p><a class="card-link" href="#replay">Jump to guide</a></div>
+    <div class="card"><h3>Steam clips</h3><p>Turns Steam's clip folders into plain <code>.mp4</code> files in one folder, by themselves.</p><a class="card-link" href="#clips">Jump to guide</a></div>
+    <div class="card"><h3>Sync to phone</h3><p>Resilio Sync keeps your clips folder on your phone. No size limit. Starts at boot.</p><a class="card-link" href="#sync">Jump to guide</a></div>
+    <div class="card"><h3>Vibe Hub</h3><p>A page on your phone with one <b>Pull</b> button per code project on your laptop.</p><a class="card-link" href="#hub">Jump to guide</a></div>
+    <div class="card"><h3>RemotePc</h3><p>Control a <b>Windows</b> PC from your phone. Lives in its own project.</p><a class="card-link" href="#remotepc">Jump to guide</a></div>
   </div>
 
-  <h3>Or install it all with one command</h3>
+  <h3>Install everything with one command</h3>
   <p>It asks <b>yes or no</b> before each part, so you can skip what you do not want.</p>
-  <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/tutorials
-cd tutorials
+  <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/Tutorials
+cd Tutorials
 bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
+
+  <details class="pick" id="pickbox">
+    <summary>Want fewer guides? Choose what you need</summary>
+    <p>Tick only the parts you want. The page then shows just those guides and builds one command for them. You can undo this any time.</p>
+    <label><input type="checkbox" name="pick" value="replay" checked><span><b>Instant replay</b><span class="sub">Save the last minutes of your game</span></span></label>
+    <label><input type="checkbox" name="pick" value="clips" checked><span><b>Steam clips to one folder</b><span class="sub">Plain .mp4 files from Steam's clips</span></span></label>
+    <label><input type="checkbox" name="pick" value="sync" checked><span><b>Sync clips to my phone</b><span class="sub">Resilio Sync, starts at boot</span></span></label>
+    <label><input type="checkbox" name="pick" value="hub" checked><span><b>Vibe Hub</b><span class="sub">Pull my code projects from my phone</span></span></label>
+    <label><input type="checkbox" name="pick" value="remotepc" checked><span><b>RemotePc</b><span class="sub">Control a Windows PC from my phone</span></span></label>
+    <div class="pickbar"><button class="btn" type="button" id="pickall">Tick all</button><button class="btn" type="button" id="picknone">Clear</button></div>
+    <h3>Your command</h3>
+    <div class="code"><pre><code id="yourcmd">git clone https://github.com/Aswinksanthosh/Tutorials</code></pre><button class="copy" type="button">Copy</button></div>
+    <p id="yournote" class="note"></p>
+  </details>
 
   <h3>Safety</h3>
   <ul>
@@ -146,7 +177,8 @@ bash install.sh</code></pre><button class="copy" type="button">Copy</button></di
 </section>
 
 <!-- ============================ REPLAY ============================ -->
-<section class="panel" id="replay" role="tabpanel" aria-labelledby="tab-replay" tabindex="-1">
+<section class="panel" id="replay">
+  <p class="guide-tag">Guide 1</p>
   <h2>Instant replay</h2>
   <p class="lead">A recorder that always keeps the last few minutes of your screen. When something cool happens you press save, and the last 30 seconds, 1 minute, 5 minutes or 10 minutes become one <code>.mp4</code>. Same idea as ShadowPlay on Windows.</p>
   <div class="badges"><span class="badge ok">Desktop mode</span><span class="badge ok">Gaming Mode</span><span class="badge">Needs Flatpak (built into Bazzite)</span></div>
@@ -203,7 +235,8 @@ bash ~/.local/share/instant-replay/shortcuts.sh --remove</code></pre><button cla
 </section>
 
 <!-- ============================ STEAM CLIPS ============================ -->
-<section class="panel" id="clips" role="tabpanel" aria-labelledby="tab-clips" tabindex="-1">
+<section class="panel" id="clips">
+  <p class="guide-tag">Guide 2</p>
   <h2>Steam clips to one folder</h2>
   <p class="lead">Steam saves a clip as a folder of small video pieces, which phones and photo apps cannot open. This turns every new clip into <b>one normal <code>.mp4</code></b> in <code>~/Videos/Clips</code>, by itself, every couple of minutes. No re-encoding, so it is fast and loses no quality.</p>
   <div class="badges"><span class="badge">Needs ffmpeg (Bazzite has it)</span><span class="badge ok">No root</span></div>
@@ -232,7 +265,8 @@ cd tutorials/steam-clips</code></pre><button class="copy" type="button">Copy</bu
 </section>
 
 <!-- ============================ SYNC ============================ -->
-<section class="panel" id="sync" role="tabpanel" aria-labelledby="tab-sync" tabindex="-1">
+<section class="panel" id="sync">
+  <p class="guide-tag">Guide 3</p>
   <h2>Sync clips to your phone</h2>
   <p class="lead"><b>Resilio Sync</b> (free Home version) keeps a folder identical on two devices. Point it at <code>~/Videos/Clips</code> and every new clip shows up on your phone, with <b>no 100 MB limit</b> like Steam's share button. This guide installs it and starts it at boot, also in Gaming Mode.</p>
   <ol class="steps">
@@ -259,7 +293,8 @@ cd tutorials/sync</code></pre><button class="copy" type="button">Copy</button></
 </section>
 
 <!-- ============================ VIBE HUB ============================ -->
-<section class="panel" id="hub" role="tabpanel" aria-labelledby="tab-hub" tabindex="-1">
+<section class="panel" id="hub">
+  <p class="guide-tag">Guide 4</p>
   <h2>Vibe Hub</h2>
   <p class="lead">A small page that runs on your laptop. Open it on your phone and it lists every Git project in your <code>Documents/GitHub</code> folder with a <b>Pull</b> button each, so what you coded on your phone lands on the laptop. It only runs <code>git pull --ff-only</code>, so it never overwrites unsaved work.</p>
   <div class="badges"><span class="badge">Needs git, Node.js 20+</span><span class="badge">Needs Tailscale on laptop and phone</span></div>
@@ -286,7 +321,8 @@ rm ~/.config/systemd/user/vibehub.service</code></pre><button class="copy" type=
 </section>
 
 <!-- ============================ REMOTEPC ============================ -->
-<section class="panel" id="remotepc" role="tabpanel" aria-labelledby="tab-remotepc" tabindex="-1">
+<section class="panel" id="remotepc">
+  <p class="guide-tag">Guide 5</p>
   <h2>RemotePc</h2>
   <p class="lead"><b>Control a Windows PC from your phone</b>: lock it, turn the screen off, restart it, open Steam and start a game, change the volume. It is a separate project with its own installer.</p>
   <div class="badges"><span class="badge warn">Windows only</span><span class="badge">Needs Tailscale on PC and phone</span></div>
@@ -303,50 +339,106 @@ rm ~/.config/systemd/user/vibehub.service</code></pre><button class="copy" type=
 
 <footer>MIT licence. Tested on one Bazzite laptop; your hardware may differ. <a href="https://github.com/Aswinksanthosh/tutorials" rel="noopener">Source on GitHub</a>.</footer>
 
+<button id="totop" type="button" aria-label="Back to top">&#8593;</button>
 <script>
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
-  function idOf(tab) { return tab.getAttribute('aria-controls'); }
-  function show(id, focusTab) {
-    var found = false;
-    tabs.forEach(function (t) {
-      var on = idOf(t) === id;
-      found = found || on;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      if (on) {
-        if (focusTab) t.focus();
-        if (t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center' });
-      }
-    });
-    if (!found) return show('start', focusTab);
-    panels.forEach(function (p) { p.classList.toggle('on', p.id === id); });
+  var IDS = ['replay', 'clips', 'sync', 'hub', 'remotepc'];
+  var NAMES = { replay: 'Instant replay', clips: 'Steam clips', sync: 'Sync to phone', hub: 'Vibe Hub', remotepc: 'RemotePc' };
+  var KEY = 'tutorials-pick';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var boxes = $$('input[name="pick"]');
+  var chosen = IDS.slice();
+
+  function load() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (Array.isArray(v)) return IDS.filter(function (id) { return v.indexOf(id) >= 0; });
+    } catch (e) { /* storage blocked: show everything */ }
+    return IDS.slice();
   }
-  function go(id, push) {
-    show(id, false);
-    if (push && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
-    window.scrollTo(0, 0);
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { go(idOf(t), true); });
-    t.addEventListener('keydown', function (e) {
-      var n = tabs.length, j = -1;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i + n - 1) % n;
-      else if (e.key === 'Home') j = 0;
-      else if (e.key === 'End') j = n - 1;
-      if (j >= 0) { e.preventDefault(); show(idOf(tabs[j]), true); history.replaceState(null, '', '#' + idOf(tabs[j])); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(chosen)); } catch (e) { /* ignore */ } }
+
+  function build() {
+    var lines = ['git clone https://github.com/Aswinksanthosh/Tutorials', 'cd Tutorials'];
+    var linux = { replay: 'replay', clips: 'steam-clips', sync: 'sync', hub: 'vibe-hub' };
+    var any = false;
+    IDS.forEach(function (id) {
+      if (chosen.indexOf(id) >= 0 && linux[id]) { lines.push('bash ' + linux[id] + '/install.sh   # ' + NAMES[id]); any = true; }
     });
+    var note = $('#yournote');
+    if (!any) lines = ['# Nothing to install on Linux with this choice.'];
+    $('#yourcmd').textContent = lines.join('\n');
+    note.textContent = chosen.indexOf('remotepc') >= 0
+      ? 'RemotePc is installed on a Windows PC: open its guide below. Each install asks before it changes anything.'
+      : (any ? 'Each install asks before it changes anything.' : 'Tick at least one guide above.');
+  }
+
+  function apply(scrollTo) {
+    IDS.forEach(function (id) {
+      var on = chosen.indexOf(id) >= 0;
+      var sec = document.getElementById(id), nav = $('[data-nav="' + id + '"]');
+      if (sec) sec.hidden = !on;
+      if (nav) nav.hidden = !on;
+    });
+    boxes.forEach(function (bx) { bx.checked = chosen.indexOf(bx.value) >= 0; });
+    var all = chosen.length === IDS.length;
+    $('#filtered').classList.toggle('on', !all);
+    $('#filtered-text').textContent = 'Showing ' + chosen.length + ' of ' + IDS.length + ' guides.';
+    build();
+    if (scrollTo) { var el = document.getElementById(scrollTo); if (el && !el.hidden) el.scrollIntoView(); }
+  }
+  function setChosen(list) { chosen = IDS.filter(function (id) { return list.indexOf(id) >= 0; }); save(); apply(); }
+
+  boxes.forEach(function (bx) {
+    bx.addEventListener('change', function () { setChosen(boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.value; })); });
   });
+  $('#pickall').addEventListener('click', function () { setChosen(IDS); });
+  $('#picknone').addEventListener('click', function () { setChosen([]); });
+  $('#showall').addEventListener('click', function () { setChosen(IDS); });
+
+  // a link to a guide that is hidden brings that guide back
+  function reveal(hash) {
+    var id = (hash || '').replace('#', '');
+    if (IDS.indexOf(id) >= 0 && chosen.indexOf(id) < 0) { chosen.push(id); save(); apply(id); return true; }
+    return false;
+  }
   document.addEventListener('click', function (e) {
-    var el = e.target.closest ? e.target.closest('[data-go]') : null;
-    if (el) { e.preventDefault(); go(el.getAttribute('data-go'), true); }
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) reveal(a.getAttribute('href'));
   });
-  window.addEventListener('popstate', function () { show(location.hash.slice(1) || 'start', false); });
-  show(location.hash.slice(1) || 'start', false);
+  window.addEventListener('hashchange', function () { reveal(location.hash); });
+
+  chosen = load();
+  apply();
+  if (location.hash && !reveal(location.hash)) {
+    var first = document.getElementById(location.hash.slice(1));
+    if (first && !first.hidden) first.scrollIntoView();
+  }
+
+  // highlight the guide being read
+  var current = null;
+  function mark(id) {
+    if (id === current) return; current = id;
+    $$('.tab').forEach(function (a) {
+      var on = a.getAttribute('data-nav') === id;
+      if (on) { a.setAttribute('aria-current', 'true'); if (a.scrollIntoView && !a.hidden) a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+      else a.removeAttribute('aria-current');
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    $$('.panel').forEach(function (s) { io.observe(s); });
+  }
+  mark('start');
+
+  var top = $('#totop');
+  window.addEventListener('scroll', function () { top.classList.toggle('on', window.scrollY > 700); }, { passive: true });
+  top.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
 
   // copy buttons: the clipboard may be blocked on plain http pages, so there is a fallback that selects the text
   function fallbackCopy(text) {
@@ -375,7 +467,7 @@ rm ~/.config/systemd/user/vibehub.service</code></pre><button class="copy" type=
       done(fallbackCopy(text));
     }
   });
-  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.setAttribute('aria-label', 'Copy this command'); });
+  $$('.copy').forEach(function (b) { b.setAttribute('aria-label', 'Copy this command'); });
 })();
 </script>
 </body>

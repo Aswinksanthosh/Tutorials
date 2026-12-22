@@ -4,6 +4,8 @@ Step-by-step setup guides for a Bazzite gaming laptop. Every part works on its o
 
 **Read it as a web page (phone and laptop): https://aswinksanthosh.github.io/Tutorials/**
 
+The page shows every guide on one screen, with a jump menu. A fold near the top lets you tick only the parts you need and gives you one command for them.
+
 Or open [SETUP.md](SETUP.md) here on GitHub.
 
 | Part | Page |
