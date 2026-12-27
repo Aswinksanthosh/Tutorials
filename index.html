@@ -489,30 +489,30 @@ bash install.sh</code></pre><button class="copy" type="button">Copy</button></di
   <!-- DIAGRAM 2: WEATHER BRIGHTNESS BAR CHART -->
   <div class="diagram">
     <div class="diagram-cap"><span>Visual Guide 2 — Smart Hourly Weather &amp; Sunset Brightness</span><span>Open-Meteo (free, no key)</span></div>
-    <svg viewBox="0 0 740 185" role="img" aria-label="Bar chart showing TV backlight levels: Sunny day is 100 percent, Cloudy over 65 percent is 60 percent, Evening within 1 hour of sunset is 60 percent, and Night after sunset is 30 percent.">
+    <svg viewBox="0 0 740 185" role="img" aria-label="Bar chart showing TV backlight levels: Sunny day is 100 percent, Cloudy 50 to 84 percent is 60 percent, Heavy Overcast over 85 percent or Evening within 1 hour of sunset is 40 percent, and Night after sunset is 30 percent minimum.">
       <!-- Row 1: Sunny -->
       <text x="16" y="34" fill="#e9f2fc" font-size="12.5" font-weight="700">Sunny Day</text>
-      <text x="16" y="50" fill="#97b1ce" font-size="10.5">Clouds &lt; 65%</text>
+      <text x="16" y="50" fill="#97b1ce" font-size="10.5">Clouds &lt; 50%</text>
       <rect x="170" y="22" width="460" height="26" rx="8" fill="#132944"/>
       <rect x="170" y="22" width="460" height="26" rx="8" fill="#ffb347"/>
       <text x="646" y="40" fill="#ffb347" font-size="13" font-weight="800">100%</text>
 
       <!-- Row 2: Cloudy -->
       <text x="16" y="80" fill="#e9f2fc" font-size="12.5" font-weight="700">Cloudy Day</text>
-      <text x="16" y="96" fill="#97b1ce" font-size="10.5">Clouds ≥ 65%</text>
+      <text x="16" y="96" fill="#97b1ce" font-size="10.5">Clouds 50–84%</text>
       <rect x="170" y="68" width="460" height="26" rx="8" fill="#132944"/>
       <rect x="170" y="68" width="276" height="26" rx="8" fill="#4db3ff"/>
       <text x="646" y="86" fill="#4db3ff" font-size="13" font-weight="800">60%</text>
 
-      <!-- Row 3: Evening -->
-      <text x="16" y="126" fill="#e9f2fc" font-size="12.5" font-weight="700">Evening</text>
-      <text x="16" y="142" fill="#97b1ce" font-size="10.5">≤ 60 min to sunset</text>
+      <!-- Row 3: Overcast / Evening -->
+      <text x="16" y="126" fill="#e9f2fc" font-size="12.5" font-weight="700">Overcast / Eve</text>
+      <text x="16" y="142" fill="#97b1ce" font-size="10.5">≥85% or ≤60m sunset</text>
       <rect x="170" y="114" width="460" height="26" rx="8" fill="#132944"/>
-      <rect x="170" y="114" width="276" height="26" rx="8" fill="#7c6cff"/>
-      <text x="646" y="132" fill="#a89cff" font-size="13" font-weight="800">60%</text>
+      <rect x="170" y="114" width="184" height="26" rx="8" fill="#7c6cff"/>
+      <text x="646" y="132" fill="#a89cff" font-size="13" font-weight="800">40%</text>
 
       <!-- Row 4: Night -->
-      <text x="16" y="170" fill="#e9f2fc" font-size="12.5" font-weight="700">Night</text>
+      <text x="16" y="170" fill="#e9f2fc" font-size="12.5" font-weight="700">Night (Min)</text>
       <text x="16" y="183" fill="#97b1ce" font-size="10.5">After sunset</text>
       <rect x="170" y="156" width="460" height="26" rx="8" fill="#132944"/>
       <rect x="170" y="156" width="138" height="26" rx="8" fill="#46d19a"/>
