@@ -11,7 +11,7 @@ Lives in its own repository: **https://github.com/Aswinksanthosh/RemoteTv**
   git clone https://github.com/Aswinksanthosh/RemoteTv
   cd RemoteTv
   which adb || brew install android-platform-tools
-  bash linux/tv-wake-install.sh <TV_IP> 3 30 <LAT> <LON>
+  bash linux/tv-wake-install.sh <TV_IP> 3 40 <LAT> <LON>
   ```
 - **Windows:**
   Clone `RemoteTv` and double-click **`Setup-TV-Wake.cmd`**.

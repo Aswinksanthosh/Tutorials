@@ -199,7 +199,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 16px 44px;color:var(--muted);fon
       <text x="661" y="64" text-anchor="middle" fill="#ffb347" font-size="13" font-weight="800">LIVING-ROOM TV</text>
       <text x="661" y="90" text-anchor="middle" fill="#e9f2fc" font-size="11.5" font-weight="700">Auto Wakes on Boot</text>
       <text x="661" y="112" text-anchor="middle" fill="#97b1ce" font-size="11">Switches to HDMI 3</text>
-      <text x="661" y="132" text-anchor="middle" fill="#97b1ce" font-size="11">Sets Volume to 30%</text>
+      <text x="661" y="132" text-anchor="middle" fill="#97b1ce" font-size="11">Sets Volume to 40%</text>
       <line x1="596" y1="148" x2="726" y2="148" stroke="#1d3759" stroke-width="1"/>
       <text x="661" y="170" text-anchor="middle" fill="#46d19a" font-size="11.5" font-weight="700">Hourly Brightness</text>
       <text x="661" y="188" text-anchor="middle" fill="#97b1ce" font-size="10.5">Sunny 100 · Cloud 60 · Night 30</text>
@@ -446,7 +446,7 @@ bash install.sh</code></pre><button class="copy" type="button">Copy</button></di
   <!-- DIAGRAM 1: BOOT-TO-TV FLOW -->
   <div class="diagram">
     <div class="diagram-cap"><span>Visual Guide 1 — What Happens When You Turn On Your Laptop</span><span>Only runs if HDMI is plugged in</span></div>
-    <svg viewBox="0 0 760 142" role="img" aria-label="Flowchart: Laptop boots, checks if HDMI cable is plugged in. If no, does nothing. If yes, connects over Wi-Fi ADB, wakes TV, switches to HDMI 3, sets volume to 30 percent, and sets brightness from weather.">
+    <svg viewBox="0 0 760 142" role="img" aria-label="Flowchart: Laptop boots, checks if HDMI cable is plugged in. If no, does nothing. If yes, connects over Wi-Fi ADB, wakes TV, switches to HDMI 3, sets volume to 40 percent, and sets brightness from weather.">
       <rect x="10" y="34" width="112" height="62" rx="12" fill="#0b1d33" stroke="#4db3ff" stroke-width="2"/>
       <text x="66" y="61" text-anchor="middle" fill="#4db3ff" font-size="11.5" font-weight="800">1. LAPTOP</text>
       <text x="66" y="80" text-anchor="middle" fill="#e9f2fc" font-size="11.5">Boots up</text>
@@ -473,7 +473,7 @@ bash install.sh</code></pre><button class="copy" type="button">Copy</button></di
 
       <rect x="502" y="24" width="112" height="82" rx="12" fill="#0f2540" stroke="#4db3ff" stroke-width="2"/>
       <text x="558" y="48" text-anchor="middle" fill="#4db3ff" font-size="11.5" font-weight="800">4. VOLUME</text>
-      <text x="558" y="70" text-anchor="middle" fill="#e9f2fc" font-size="13" font-weight="800">30%</text>
+      <text x="558" y="70" text-anchor="middle" fill="#e9f2fc" font-size="13" font-weight="800">40%</text>
       <text x="558" y="89" text-anchor="middle" fill="#97b1ce" font-size="10">Your preset</text>
 
       <line x1="614" y1="65" x2="640" y2="65" stroke="#7c6cff" stroke-width="2"/>
@@ -537,8 +537,8 @@ bash install.sh</code></pre><button class="copy" type="button">Copy</button></di
       <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/RemoteTv
 cd RemoteTv
 which adb || brew install android-platform-tools
-bash linux/tv-wake-install.sh &lt;TV_IP&gt; 3 30 &lt;LAT&gt; &lt;LON&gt;</code></pre><button class="copy" type="button">Copy</button></div>
-      <p>Example: <code>bash linux/tv-wake-install.sh 192.168.1.50 3 30 40.00 -70.00</code> (HDMI 3, Volume 30%, city lat/lon).</p>
+bash linux/tv-wake-install.sh &lt;TV_IP&gt; 3 40 &lt;LAT&gt; &lt;LON&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>Example: <code>bash linux/tv-wake-install.sh 192.168.1.50 3 40 40.00 -70.00</code> (HDMI 3, Volume 40%, city lat/lon).</p>
       <p>Test right away:</p>
       <div class="code"><pre><code>bash linux/tv-wake-install.sh --test</code></pre><button class="copy" type="button">Copy</button></div>
     </div>
