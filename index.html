@@ -4,78 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Bazzite gaming setup tutorials</title>
-<meta name="description" content="Step-by-step guides for instant replay, Steam clips, Resilio sync and Vibe Hub on a Bazzite gaming laptop. Pick only what you need.">
+<title>Laptop Console Setup — Complete Tutorials</title>
+<meta name="description" content="Visual step-by-step guides to turn a Bazzite/Windows laptop into a living-room console: Instant Replay, Steam Clips, Phone Sync, TV Auto-Wake + Hourly Weather Brightness, Vibe Hub, RemotePc, and Kodi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234db3ff'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#07111f; --bg2:#0b1a2e; --card:#0e2038; --line:#1c3556; --text:#e8f1fb; --muted:#9bb3cf;
-  --accent:#4db3ff; --accent-ink:#04121f; --code:#061220; --ok:#46d19a; --warn:#ffb347; --bad:#ff7a7a;
-  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --bg:#060f1c; --bg2:#0b1b30; --card:#0e2038; --card2:#122744; --line:#1d3759; --text:#e9f2fc; --muted:#97b1ce;
+  --accent:#4db3ff; --accent2:#7c6cff; --accent-ink:#04121f; --code:#05101d; --ok:#46d19a; --warn:#ffb347; --bad:#ff7a7a;
+  --shadow:0 12px 32px rgba(0,0,0,.38);
 }
 @media (prefers-color-scheme: light){
   :root{
-    --bg:#f3f8ff; --bg2:#e8f1fc; --card:#ffffff; --line:#cfe0f3; --text:#0d2038; --muted:#4a6382;
-    --accent:#0a74d6; --accent-ink:#ffffff; --code:#0d2038; --ok:#0c8a5b; --warn:#a85d00; --bad:#b3261e;
-    --shadow:0 10px 30px rgba(20,60,110,.12);
+    --bg:#f2f7ff; --bg2:#e4effd; --card:#ffffff; --card2:#f7fbff; --line:#cde0f5; --text:#0d2038; --muted:#4b6482;
+    --accent:#0a74d6; --accent2:#5b4ce6; --accent-ink:#ffffff; --code:#0d2038; --ok:#0c8a5b; --warn:#a85d00; --bad:#b3261e;
+    --shadow:0 10px 28px rgba(20,60,110,.10);
   }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,var(--bg2),var(--bg));background-color:var(--bg);color:var(--text);
-  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(1200px 640px at 18% -10%,var(--bg2),var(--bg));background-color:var(--bg);color:var(--text);
+  font:16px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;min-height:100vh}
 a{color:var(--accent)}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
 p code,li code,summary code,td code{background:color-mix(in srgb,var(--accent) 14%,transparent);padding:.1em .4em;border-radius:6px}
-.top{padding:22px 16px 8px;max-width:1100px;margin:0 auto}
-.top h1{margin:0;font-size:clamp(1.5rem,4.5vw,2.2rem);letter-spacing:-.01em}
-.top p{margin:6px 0 0;color:var(--muted);max-width:60ch}
-.layout{max-width:1100px;margin:0 auto;padding:0 16px 64px;display:block}
+.top{padding:26px 16px 10px;max-width:1120px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(1.6rem,4.6vw,2.45rem);letter-spacing:-.02em;line-height:1.15}
+.top p{margin:8px 0 0;color:var(--muted);max-width:66ch;font-size:1.05rem}
+.layout{max-width:1120px;margin:0 auto;padding:0 16px 72px;display:block}
 .tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:5;padding:12px 0;margin:0 -16px;padding-left:16px;padding-right:16px;
-  background:linear-gradient(var(--bg) 70%,transparent);scrollbar-width:none}
+  background:linear-gradient(var(--bg) 74%,transparent);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{text-decoration:none;flex:0 0 auto;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;
-  font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.tab{text-decoration:none;flex:0 0 auto;min-height:44px;padding:0 15px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;
+  font:inherit;font-size:.94rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:border-color .15s,background .15s}
 .tab:hover{border-color:var(--accent)}
-.tab[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 4px 18px color-mix(in srgb,var(--accent) 45%,transparent)}
-.tab:focus-visible,.copy:focus-visible,summary:focus-visible,a:focus-visible,.card-link:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.tab[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 4px 18px color-mix(in srgb,var(--accent) 42%,transparent)}
+.tab:focus-visible,.copy:focus-visible,summary:focus-visible,a:focus-visible,.card-link:focus-visible,.btn:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 [hidden]{display:none!important}
-.panel{padding:30px 0 10px;border-top:1px solid var(--line);scroll-margin-top:76px}
+.panel{padding:34px 0 14px;border-top:1px solid var(--line);scroll-margin-top:76px}
 .panel#start{border-top:0;padding-top:10px}
-.guide-tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 2px}
+.guide-tag{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 12%,transparent);padding:3px 10px;border-radius:999px;margin:0 0 6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .pick{display:none}.js .pick{display:block}
 .pick label{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;background:var(--bg)}
 .pick label:hover{border-color:var(--accent)}
 .pick input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
-.pick .sub{display:block;color:var(--muted);font-size:.92rem}
+.pick .sub{display:block;color:var(--muted);font-size:.9rem}
 .pickbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
 .btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-#filtered{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 0;padding:10px 14px;border:1px solid var(--warn);border-radius:12px;background:color-mix(in srgb,var(--warn) 12%,var(--card))}
+#filtered{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;padding:10px 14px;border:1px solid var(--warn);border-radius:12px;background:color-mix(in srgb,var(--warn) 12%,var(--card))}
 #filtered.on{display:flex}
 #totop{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--accent);color:var(--accent-ink);font-size:1.3rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow);display:none;z-index:6}
 #totop.on{display:block}
-.hero h1{background:linear-gradient(90deg,var(--text),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;color:var(--muted);font-size:.95rem}
-.stats b{color:var(--text)}
-h2{font-size:clamp(1.4rem,3.6vw,1.9rem);margin:.4em 0 .2em;letter-spacing:-.01em}
-h3{font-size:1.12rem;margin:1.6em 0 .4em}
-.lead{font-size:1.08rem;color:var(--muted);max-width:62ch;margin:.2em 0 1em}
+.hero h1{background:linear-gradient(95deg,var(--text) 15%,var(--accent) 65%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.4rem,3.6vw,1.95rem);margin:.25em 0 .2em;letter-spacing:-.015em}
+h3{font-size:1.1rem;margin:1.5em 0 .45em}
+.lead{font-size:1.06rem;color:var(--muted);max-width:65ch;margin:.2em 0 1em}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:.6em 0 1.2em}
-.badge{font-size:.82rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
-.badge.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
-.badge.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--line))}
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:1em 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
-.card h3{margin:.1em 0 .3em}
-.card p{margin:.2em 0 .8em;color:var(--muted)}
-.card-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.badge{font-size:.82rem;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.badge.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 48%,var(--line))}
+.badge.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 48%,var(--line))}
+.badge.new{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));margin:1.1em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s,border-color .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h3{margin:.1em 0 .35em;font-size:1.06rem}
+.card p{margin:.2em 0 .9em;color:var(--muted);font-size:.94rem}
+.card-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 15px;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;border:0;font-size:.92rem;cursor:pointer;align-self:flex-start}
+.diagram{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;margin:1.1em 0 1.4em;box-shadow:var(--shadow);overflow:hidden}
+.diagram-cap{font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.diagram svg{width:100%;height:auto;display:block;border-radius:10px}
+.split{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:1em 0}
+.split-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.split-box h3{margin-top:.1em}
 .steps{list-style:none;counter-reset:s;padding:0;margin:1em 0}
-.steps>li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 6px 58px;margin:0 0 12px}
+.steps>li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px 58px;margin:0 0 12px}
 .steps>li::before{content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
-  display:grid;place-items:center;font-weight:800}
+  display:grid;place-items:center;font-weight:800;font-size:.95rem}
 .steps>li>h3{margin:.05em 0 .35em}
 .code{display:flex;flex-direction:column;margin:.6em 0 1em;background:var(--code);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .code pre{order:2;margin:0;padding:12px 14px 14px;color:#d6e7fb;overflow-x:auto}
@@ -83,270 +90,647 @@ h3{font-size:1.12rem;margin:1.6em 0 .4em}
 .copy{order:1;align-self:flex-end;margin:8px 8px 0;min-height:36px;min-width:72px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
 .copy:hover{border-color:var(--accent)}
 .copy.done{background:var(--ok);color:#04140d;border-color:var(--ok)}
-.note,.warn:not(.badge),.untested{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card));padding:10px 14px;border-radius:0 12px 12px 0;margin:1em 0}
+.note,.warn:not(.badge),.untested{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card));padding:11px 14px;border-radius:0 12px 12px 0;margin:1em 0}
 .warn:not(.badge){border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--card))}
 .untested{border-color:var(--muted);background:var(--card);color:var(--muted)}
 .note>:first-child,.warn>:first-child,.untested>:first-child{margin-top:0}.note>:last-child,.warn>:last-child,.untested>:last-child{margin-bottom:0}
 table{width:100%;border-collapse:collapse;margin:1em 0;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+th{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 tr:last-child td{border-bottom:0}
 .scroll{overflow-x:auto}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:.6em 0}
-summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:44px}
-details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 15px;margin:.75em 0}
+summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:1.2rem;font-weight:700;color:var(--accent);width:24px;text-align:center}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details[open] summary::after{content:"-"}
 details>:last-child{margin-bottom:14px}
-footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.9rem}
-@media (min-width:900px){
-  .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start}
-  .tabs{flex-direction:column;overflow:visible;top:16px;margin:0;padding:8px 0;background:none;gap:8px}
-  .tab{border-radius:14px;justify-content:flex-start;padding:0 16px;min-height:48px}
-  main{max-width:780px}.panel{scroll-margin-top:16px}
+details.nerd{border-color:color-mix(in srgb,var(--accent2) 48%,var(--line));background:color-mix(in srgb,var(--accent2) 7%,var(--card))}
+details.nerd summary{color:var(--text)}
+.nerd-pill{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent2) 22%,transparent);color:var(--accent2)}
+footer{max-width:1120px;margin:0 auto;padding:0 16px 44px;color:var(--muted);font-size:.9rem}
+@media (min-width:920px){
+  .layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:36px;align-items:start}
+  .tabs{flex-direction:column;overflow:visible;top:16px;margin:0;padding:8px 0;background:none;gap:7px}
+  .tab{border-radius:14px;justify-content:flex-start;padding:0 15px;min-height:46px}
+  main{max-width:810px}.panel{scroll-margin-top:16px}
 }
 </style>
 </head>
 <body>
 <header class="top hero">
-  <h1>Bazzite gaming setup</h1>
-  <p>Step-by-step guides for a Linux gaming laptop. Every part works on its own: install only what you need.</p>
+  <h1>Laptop Console Setup</h1>
+  <p>Turn a Bazzite / Windows laptop into a couch-ready TV gaming &amp; movie console controlled from your phone. Every piece works on its own — visual diagrams for beginners, nerd dropdowns for the curious.</p>
 </header>
 
 <div class="layout">
 <nav class="tabs" aria-label="Jump to a guide">
   <a class="tab" href="#start" data-nav="start">Overview</a>
-  <a class="tab" href="#replay" data-nav="replay">Instant replay</a>
-  <a class="tab" href="#clips" data-nav="clips">Steam clips</a>
-  <a class="tab" href="#sync" data-nav="sync">Sync to phone</a>
-  <a class="tab" href="#hub" data-nav="hub">Vibe Hub</a>
-  <a class="tab" href="#remotepc" data-nav="remotepc">RemotePc</a>
+  <a class="tab" href="#replay" data-nav="replay">1. Instant replay</a>
+  <a class="tab" href="#clips" data-nav="clips">2. Steam clips</a>
+  <a class="tab" href="#sync" data-nav="sync">3. Sync to phone</a>
+  <a class="tab" href="#remotetv" data-nav="remotetv">4. TV Auto-Wake</a>
+  <a class="tab" href="#hub" data-nav="hub">5. Vibe Hub</a>
+  <a class="tab" href="#remotepc" data-nav="remotepc">6. RemotePc</a>
+  <a class="tab" href="#movies" data-nav="movies">7. Couch Movies</a>
 </nav>
 
 <main>
 <!-- ============================ START ============================ -->
 <section class="panel" id="start">
-  <h2>Everything on one page</h2>
-  <p class="lead">Scroll down for every guide, or jump with the menu. Each guide works on its own, so skip the ones you do not need. Commands go in a terminal (Konsole on Bazzite): tap <b>Copy</b>, then paste.</p>
+  <h2>How the whole console fits together</h2>
+  <p class="lead">Plug your laptop into the TV, press power, grab your controller, and control everything else from your phone. Scroll down for every guide, or tap the menu to jump.</p>
   <div class="badges">
-    <span class="badge ok">Tested on one Bazzite laptop (Nvidia)</span>
-    <span class="badge ok">Desktop mode and Gaming Mode</span>
-    <span class="badge warn">"Untested" = not tried on real hardware</span>
+    <span class="badge ok">Tested on Bazzite (Nvidia) + Windows 11</span>
+    <span class="badge ok">Gaming Mode &amp; Desktop Mode</span>
+    <span class="badge new">Visual diagrams + Nerd dropdowns</span>
+    <span class="badge warn">"Untested" = not tried on real hardware yet</span>
   </div>
+
+  <!-- BIG PICTURE ARCHITECTURE DIAGRAM -->
+  <div class="diagram">
+    <div class="diagram-cap"><span>Big Picture — Your Laptop-as-a-Console System</span><span>Zero cloud servers</span></div>
+    <svg viewBox="0 0 760 250" role="img" aria-label="System diagram showing phone connected over Tailscale to the Bazzite/Windows laptop, which auto-wakes the TV over HDMI and Wi-Fi ADB, and syncs game clips directly back to the phone.">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1 L10 5 L0 9 z" fill="#4db3ff"/>
+        </marker>
+        <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 1 L10 5 L0 9 z" fill="#46d19a"/>
+        </marker>
+      </defs>
+      <!-- Phone -->
+      <rect x="14" y="34" width="170" height="178" rx="16" fill="#0b1d33" stroke="#4db3ff" stroke-width="2"/>
+      <text x="99" y="64" text-anchor="middle" fill="#4db3ff" font-size="13" font-weight="800">YOUR PHONE</text>
+      <text x="99" y="88" text-anchor="middle" fill="#e9f2fc" font-size="12" font-weight="700">Vibe Hub / RemotePc</text>
+      <text x="99" y="106" text-anchor="middle" fill="#97b1ce" font-size="11">Save clips, power, pull code</text>
+      <line x1="34" y1="124" x2="164" y2="124" stroke="#1d3759" stroke-width="1"/>
+      <text x="99" y="148" text-anchor="middle" fill="#46d19a" font-size="12" font-weight="700">Resilio Sync App</text>
+      <text x="99" y="166" text-anchor="middle" fill="#97b1ce" font-size="11">All .mp4 clips land here</text>
+      <text x="99" y="184" text-anchor="middle" fill="#97b1ce" font-size="11">(no 100 MB limit)</text>
+
+      <!-- Arrows Phone <-> Laptop -->
+      <line x1="184" y1="88" x2="262" y2="88" stroke="#4db3ff" stroke-width="2.2" marker-end="url(#arr)"/>
+      <text x="223" y="79" text-anchor="middle" fill="#4db3ff" font-size="10.5" font-weight="700">Tailscale</text>
+      <line x1="262" y1="160" x2="184" y2="160" stroke="#46d19a" stroke-width="2.2" marker-end="url(#arrG)"/>
+      <text x="223" y="151" text-anchor="middle" fill="#46d19a" font-size="10.5" font-weight="700">Direct P2P</text>
+
+      <!-- Laptop -->
+      <rect x="268" y="18" width="224" height="214" rx="18" fill="#0f2540" stroke="#7c6cff" stroke-width="2.2"/>
+      <text x="380" y="46" text-anchor="middle" fill="#a89cff" font-size="13" font-weight="800">LAPTOP CONSOLE</text>
+      <text x="380" y="65" text-anchor="middle" fill="#97b1ce" font-size="11">Bazzite Gaming Mode + Windows</text>
+      <rect x="284" y="78" width="192" height="34" rx="8" fill="#071527" stroke="#1d3759"/>
+      <text x="380" y="99" text-anchor="middle" fill="#e9f2fc" font-size="11.5" font-weight="600">Instant Replay + Steam Clips</text>
+      <rect x="284" y="120" width="192" height="34" rx="8" fill="#071527" stroke="#1d3759"/>
+      <text x="380" y="141" text-anchor="middle" fill="#e9f2fc" font-size="11.5" font-weight="600">RemoteTv (Boot + 1h Weather)</text>
+      <rect x="284" y="162" width="192" height="34" rx="8" fill="#071527" stroke="#1d3759"/>
+      <text x="380" y="183" text-anchor="middle" fill="#e9f2fc" font-size="11.5" font-weight="600">Kodi Movies (~/Videos)</text>
+      <text x="380" y="218" text-anchor="middle" fill="#46d19a" font-size="10.5" font-weight="700">HDMI in = TV · No HDMI = Laptop</text>
+
+      <!-- Arrows Laptop -> TV -->
+      <line x1="492" y1="88" x2="570" y2="88" stroke="#4db3ff" stroke-width="2.2" marker-end="url(#arr)"/>
+      <text x="531" y="79" text-anchor="middle" fill="#4db3ff" font-size="10.5" font-weight="700">HDMI Video</text>
+      <line x1="492" y1="152" x2="570" y2="152" stroke="#ffb347" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr)"/>
+      <text x="531" y="142" text-anchor="middle" fill="#ffb347" font-size="10.5" font-weight="700">Wi-Fi ADB</text>
+
+      <!-- TV -->
+      <rect x="576" y="34" width="170" height="178" rx="16" fill="#0b1d33" stroke="#ffb347" stroke-width="2"/>
+      <text x="661" y="64" text-anchor="middle" fill="#ffb347" font-size="13" font-weight="800">LIVING-ROOM TV</text>
+      <text x="661" y="90" text-anchor="middle" fill="#e9f2fc" font-size="11.5" font-weight="700">Auto Wakes on Boot</text>
+      <text x="661" y="112" text-anchor="middle" fill="#97b1ce" font-size="11">Switches to HDMI 3</text>
+      <text x="661" y="132" text-anchor="middle" fill="#97b1ce" font-size="11">Sets Volume to 30%</text>
+      <line x1="596" y1="148" x2="726" y2="148" stroke="#1d3759" stroke-width="1"/>
+      <text x="661" y="170" text-anchor="middle" fill="#46d19a" font-size="11.5" font-weight="700">Hourly Brightness</text>
+      <text x="661" y="188" text-anchor="middle" fill="#97b1ce" font-size="10.5">Sunny 100 · Cloud 60 · Night 30</text>
+    </svg>
+  </div>
+
   <div id="filtered"><span id="filtered-text"></span><button class="btn main" type="button" id="showall">Show all guides</button></div>
 
   <div class="cards">
-    <div class="card"><h3>Instant replay</h3><p>Keeps the last 5 or 10 minutes of your game. Press save, get one <code>.mp4</code>.</p><a class="card-link" href="#replay">Jump to guide</a></div>
-    <div class="card"><h3>Steam clips</h3><p>Turns Steam's clip folders into plain <code>.mp4</code> files in one folder, by themselves.</p><a class="card-link" href="#clips">Jump to guide</a></div>
-    <div class="card"><h3>Sync to phone</h3><p>Resilio Sync keeps your clips folder on your phone. No size limit. Starts at boot.</p><a class="card-link" href="#sync">Jump to guide</a></div>
-    <div class="card"><h3>Vibe Hub</h3><p>A page on your phone with one <b>Pull</b> button per code project on your laptop.</p><a class="card-link" href="#hub">Jump to guide</a></div>
-    <div class="card"><h3>RemotePc</h3><p>Control a <b>Windows</b> PC from your phone. Lives in its own project.</p><a class="card-link" href="#remotepc">Jump to guide</a></div>
+    <div class="card"><div><h3>1. Instant replay</h3><p>Always keeps the last 5 or 10 minutes of your game. Tap Save, get one clean <code>.mp4</code>.</p></div><a class="card-link" href="#replay">Open guide</a></div>
+    <div class="card"><div><h3>2. Steam clips</h3><p>Turns Steam's weird clip folders into plain <code>.mp4</code> files automatically, zero quality loss.</p></div><a class="card-link" href="#clips">Open guide</a></div>
+    <div class="card"><div><h3>3. Sync to phone</h3><p>Resilio Sync beams every new clip straight to your phone over Wi-Fi. No 100 MB cap.</p></div><a class="card-link" href="#sync">Open guide</a></div>
+    <div class="card"><div><h3>4. TV Auto-Wake</h3><p>Wakes your Fire TV on boot, switches HDMI, sets volume, and adjusts brightness every 1 hour from weather.</p></div><a class="card-link" href="#remotetv">Open guide</a></div>
+    <div class="card"><div><h3>5. Vibe Hub</h3><p>Your phone dashboard: pull GitHub repos, save replays, control power &amp; boot menu.</p></div><a class="card-link" href="#hub">Open guide</a></div>
+    <div class="card"><div><h3>6. RemotePc</h3><p>Phone remote for a <b>Windows</b> laptop: volume, power, sleep, and launching Steam games.</p></div><a class="card-link" href="#remotepc">Open guide</a></div>
+    <div class="card"><div><h3>7. Couch Movies</h3><p>Watch local videos on the TV with a game controller using Kodi inside Gaming Mode.</p></div><a class="card-link" href="#movies">Open guide</a></div>
   </div>
 
-  <h3>Install everything with one command</h3>
-  <p>It asks <b>yes or no</b> before each part, so you can skip what you do not want.</p>
+  <h3>Install the Bazzite pack with one command</h3>
+  <p>It asks <b>yes or no</b> before each part, so you can skip anything you do not want.</p>
   <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/Tutorials
 cd Tutorials
 bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
 
   <details class="pick" id="pickbox">
-    <summary>Want fewer guides? Choose what you need</summary>
-    <p>Tick only the parts you want. The page then shows just those guides and builds one command for them. You can undo this any time.</p>
-    <label><input type="checkbox" name="pick" value="replay" checked><span><b>Instant replay</b><span class="sub">Save the last minutes of your game</span></span></label>
-    <label><input type="checkbox" name="pick" value="clips" checked><span><b>Steam clips to one folder</b><span class="sub">Plain .mp4 files from Steam's clips</span></span></label>
-    <label><input type="checkbox" name="pick" value="sync" checked><span><b>Sync clips to my phone</b><span class="sub">Resilio Sync, starts at boot</span></span></label>
-    <label><input type="checkbox" name="pick" value="hub" checked><span><b>Vibe Hub</b><span class="sub">Pull my code projects from my phone</span></span></label>
-    <label><input type="checkbox" name="pick" value="remotepc" checked><span><b>RemotePc</b><span class="sub">Control a Windows PC from my phone</span></span></label>
+    <summary>Want fewer guides? Pick only what you need</summary>
+    <p>Tick only the parts you want. The page hides the rest and builds a custom command for you.</p>
+    <label><input type="checkbox" name="pick" value="replay" checked><span><b>1. Instant replay</b><span class="sub">Save the last 30s to 10m of gameplay</span></span></label>
+    <label><input type="checkbox" name="pick" value="clips" checked><span><b>2. Steam clips to one folder</b><span class="sub">Plain .mp4 files from Steam's clip folders</span></span></label>
+    <label><input type="checkbox" name="pick" value="sync" checked><span><b>3. Sync clips to phone</b><span class="sub">Resilio Sync, starts at boot</span></span></label>
+    <label><input type="checkbox" name="pick" value="remotetv" checked><span><b>4. TV Auto-Wake &amp; Hourly Weather Brightness</b><span class="sub">Fire TV wake, HDMI, volume &amp; brightness (Bazzite + Windows)</span></span></label>
+    <label><input type="checkbox" name="pick" value="hub" checked><span><b>5. Vibe Hub</b><span class="sub">Phone dashboard for code, clips, and laptop controls</span></span></label>
+    <label><input type="checkbox" name="pick" value="remotepc" checked><span><b>6. RemotePc</b><span class="sub">Control a Windows PC from your phone</span></span></label>
+    <label><input type="checkbox" name="pick" value="movies" checked><span><b>7. Couch Movies (Kodi)</b><span class="sub">Controller-friendly movie player inside Gaming Mode</span></span></label>
     <div class="pickbar"><button class="btn" type="button" id="pickall">Tick all</button><button class="btn" type="button" id="picknone">Clear</button></div>
-    <h3>Your command</h3>
+    <h3>Your custom command</h3>
     <div class="code"><pre><code id="yourcmd">git clone https://github.com/Aswinksanthosh/Tutorials</code></pre><button class="copy" type="button">Copy</button></div>
     <p id="yournote" class="note"></p>
   </details>
 
-  <h3>Safety</h3>
+  <h3>Safety &amp; Privacy</h3>
   <ul>
-    <li>Nothing here uses an outside server. Your clips stay on your devices.</li>
-    <li>Read a script before you run it. They are short, and they only touch your own home folder and your own user services. <b>No script needs root</b> (one optional step asks for your password to start things at boot).</li>
-    <li>The Vibe Hub pairing link contains a secret key. Do not post it or share a screenshot of the address bar.</li>
-  </ul>
-
-  <h3>Known limits</h3>
-  <ul>
-    <li>Controller buttons mapped to keys (F5 to F8) <b>did not work in Steam Gaming Mode</b> when tested. Save from your phone, a desktop icon, or the terminal.</li>
-    <li>Tested on Nvidia only. AMD and Intel are <i>untested</i>.</li>
-    <li>Steam's share button refuses files over 100 MB. Use sync instead.</li>
+    <li><b>No cloud accounts needed:</b> Your clips stay on your laptop and phone. Weather uses the free, anonymous Open-Meteo API with only city coordinates stored locally on your machine.</li>
+    <li><b>No root scripts:</b> Everything lives in your own home folder and user services (one optional step asks for your password to enable boot-time start via <code>loginctl enable-linger</code>).</li>
+    <li><b>Keep pairing links private:</b> Vibe Hub and RemotePc pairing links contain a secret key. Never screenshot or share them.</li>
   </ul>
 </section>
 
-<!-- ============================ REPLAY ============================ -->
+<!-- ============================ 1. REPLAY ============================ -->
 <section class="panel" id="replay">
-  <p class="guide-tag">Guide 1</p>
+  <p class="guide-tag">Guide 1 · Bazzite</p>
   <h2>Instant replay</h2>
-  <p class="lead">A recorder that always keeps the last few minutes of your screen. When something cool happens you press save, and the last 30 seconds, 1 minute, 5 minutes or 10 minutes become one <code>.mp4</code>. Same idea as ShadowPlay on Windows.</p>
+  <p class="lead">Like ShadowPlay on Windows: it quietly records a rolling loop of the last 5 or 10 minutes. When something awesome happens, tap <b>Save</b> and get a clean <code>.mp4</code> in <code>~/Videos/Clips</code>.</p>
   <div class="badges"><span class="badge ok">Desktop mode</span><span class="badge ok">Gaming Mode</span><span class="badge">Needs Flatpak (built into Bazzite)</span></div>
 
+  <div class="diagram">
+    <div class="diagram-cap"><span>Visual Guide — How the Rolling Loop Works</span><span>Zero disk bloat</span></div>
+    <svg viewBox="0 0 740 135" role="img" aria-label="Timeline showing a 5 minute rolling video buffer in memory; pressing save writes the last 30 seconds, 1 minute, 5 minutes, or 10 minutes into Videos/Clips.">
+      <rect x="16" y="28" width="380" height="44" rx="10" fill="#0b1d33" stroke="#4db3ff" stroke-width="2"/>
+      <rect x="260" y="34" width="130" height="32" rx="7" fill="#173a61"/>
+      <rect x="330" y="34" width="60" height="32" rx="7" fill="#4db3ff" opacity=".35"/>
+      <text x="120" y="54" text-anchor="middle" fill="#97b1ce" font-size="11.5">Old video drops off automatically</text>
+      <text x="325" y="54" text-anchor="middle" fill="#e9f2fc" font-size="11.5" font-weight="700">Last 30s / 1m / 5m</text>
+      <text x="206" y="18" text-anchor="middle" fill="#4db3ff" font-size="11.5" font-weight="800">ROLLING MEMORY LOOP (5 or 10 min)</text>
+      <text x="206" y="96" text-anchor="middle" fill="#97b1ce" font-size="11">Nothing is written to disk until you hit Save</text>
+
+      <line x1="400" y1="50" x2="470" y2="50" stroke="#46d19a" stroke-width="2.5"/>
+      <polygon points="468,44 480,50 468,56" fill="#46d19a"/>
+      <text x="438" y="39" text-anchor="middle" fill="#46d19a" font-size="11" font-weight="800">SAVE!</text>
+
+      <rect x="486" y="22" width="238" height="72" rx="14" fill="#0d2630" stroke="#46d19a" stroke-width="2"/>
+      <text x="605" y="49" text-anchor="middle" fill="#46d19a" font-size="13" font-weight="800">~/Videos/Clips/</text>
+      <text x="605" y="71" text-anchor="middle" fill="#e9f2fc" font-size="11.5">Replay_2026-12-27.mp4</text>
+    </svg>
+  </div>
+
   <ol class="steps">
     <li><h3>Get the files</h3>
-      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/tutorials
-cd tutorials/replay</code></pre><button class="copy" type="button">Copy</button></div></li>
+      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/Tutorials
+cd Tutorials/replay</code></pre><button class="copy" type="button">Copy</button></div></li>
     <li><h3>Install</h3>
-      <p>It installs the free recorder app <b>GPU Screen Recorder</b>, starts it as a background service, and asks if it should also start at boot.</p>
+      <p>Installs the free Flatpak <b>GPU Screen Recorder</b>, sets up the background service, and asks if it should start at boot.</p>
       <div class="code"><pre><code>bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
-      <p>Add <code>--yes</code> to skip the questions.</p></li>
-    <li><h3>Save a clip</h3>
-      <p>Pick whatever suits you. Clips land in <code>~/Videos/Clips</code>.</p>
-      <p><b>Simplest: a terminal command</b> (30, 60, 300 or 600 seconds)</p>
+      <p>Add <code>--yes</code> to skip the prompts.</p></li>
+    <li><h3>Save a clip (pick your favorite way)</h3>
+      <p><b>Option A — Terminal command</b> (30, 60, 300, or 600 seconds):</p>
       <div class="code"><pre><code>bash ~/.local/share/instant-replay/save.sh 60</code></pre><button class="copy" type="button">Copy</button></div>
-      <p><b>Desktop icons</b> (click to save 30 sec, 1 min, 5 min or 10 min)</p>
+      <p><b>Option B — Desktop icons:</b></p>
       <div class="code"><pre><code>bash ~/.local/share/instant-replay/shortcuts.sh --icons</code></pre><button class="copy" type="button">Copy</button></div>
-      <p><b>Keyboard keys</b> (KDE Plasma, Desktop mode)</p>
+      <p><b>Option C — Keyboard shortcuts</b> (Desktop mode; add <code>Ctrl+Alt+</code> so you don't hijack browser F5):</p>
+      <div class="code"><pre><code>bash ~/.local/share/instant-replay/shortcuts.sh --keys Ctrl+Alt+</code></pre><button class="copy" type="button">Copy</button></div>
       <div class="scroll"><table><thead><tr><th>Key</th><th>Saves the last</th></tr></thead><tbody>
-        <tr><td><code>F7</code></td><td>30 seconds</td></tr>
-        <tr><td><code>F5</code></td><td>1 minute</td></tr>
-        <tr><td><code>F8</code></td><td>5 minutes</td></tr>
-        <tr><td><code>F6</code></td><td>10 minutes</td></tr></tbody></table></div>
-      <div class="code"><pre><code>bash ~/.local/share/instant-replay/shortcuts.sh --keys</code></pre><button class="copy" type="button">Copy</button></div>
-      <div class="warn"><p>A plain <code>F5</code> is taken from <b>every</b> program (a browser can no longer reload). To avoid that, add a prefix:</p>
-        <div class="code"><pre><code>bash ~/.local/share/instant-replay/shortcuts.sh --keys Ctrl+Alt+</code></pre><button class="copy" type="button">Copy</button></div>
-        <p>Then the keys are <code>Ctrl+Alt+F5</code> to <code>Ctrl+Alt+F8</code>.</p></div>
-      <p class="untested">Keys are <b>untested</b> on your system. Log out and back in after setting them. If a key does nothing, add it by hand: System Settings, Keyboard, Shortcuts, <b>Add New, Command</b>, and type <code>bash ~/.local/share/instant-replay/save.sh 60</code> for example. The script prints the full list.</p></li>
-    <li><h3>10 minutes for a long fight (optional)</h3>
-      <p>The recorder keeps 5 minutes by default. 10 minutes uses more RAM and lowers the quality one step, and the recorder restarts, so the minutes saved so far are lost.</p>
-      <div class="code"><pre><code>bash ~/.local/share/instant-replay/set-length.sh 600</code></pre><button class="copy" type="button">Copy</button></div>
-      <p>Back to normal:</p>
-      <div class="code"><pre><code>bash ~/.local/share/instant-replay/set-length.sh 300</code></pre><button class="copy" type="button">Copy</button></div></li>
+        <tr><td><code>Ctrl+Alt+F7</code></td><td>30 seconds</td></tr>
+        <tr><td><code>Ctrl+Alt+F5</code></td><td>1 minute</td></tr>
+        <tr><td><code>Ctrl+Alt+F8</code></td><td>5 minutes</td></tr>
+        <tr><td><code>Ctrl+Alt+F6</code></td><td>10 minutes</td></tr></tbody></table></div></li>
+    <li><h3>Switch to 10-minute memory for boss fights (optional)</h3>
+      <div class="code"><pre><code>bash ~/.local/share/instant-replay/set-length.sh 600   # 10 min (medium quality, saves RAM)
+bash ~/.local/share/instant-replay/set-length.sh 300   # back to 5 min (high quality)</code></pre><button class="copy" type="button">Copy</button></div></li>
   </ol>
 
-  <h3>Check that it works</h3>
-  <div class="code"><pre><code>bash install.sh --status</code></pre><button class="copy" type="button">Copy</button></div>
-  <p>It should print <code>enabled</code> and <code>active</code>. If not, run <code>bash install.sh --doctor</code> and read the last lines.</p>
+  <details class="nerd">
+    <summary><span class="nerd-pill">Nerds</span> How Instant Replay works under the hood</summary>
+    <ul>
+      <li>Runs <code>com.dec05eba.gpu_screen_recorder</code> via a <code>systemd --user</code> unit (<code>instant-replay.service</code>) using hardware NVENC/VAAPI encoding into a circular RAM buffer.</li>
+      <li><b>Gaming Mode vs Desktop Mode:</b> <code>replay-run.sh</code> probes <code>$XDG_RUNTIME_DIR</code> and automatically selects <code>wayland-0</code> (KDE Desktop) or <code>gamescope-0</code> (Steam Gaming Mode) so capture never crashes on launch.</li>
+      <li><b>Saving without stopping:</b> <code>save.sh</code> sends real-time POSIX signals via <code>pkill -x gpu-screen-reco</code>: signal <code>36</code> = 30s, <code>37</code> = 60s, <code>38</code> = 5m, and <code>SIGUSR1</code> = full buffer (10m).</li>
+      <li><code>set-length.sh</code> writes <code>REPLAY_SECS</code> and <code>REPLAY_Q</code> to <code>~/.config/instant-replay/replay.env</code> (read by <code>EnvironmentFile=</code>) and restarts the service.</li>
+    </ul>
+  </details>
 
-  <h3>If something goes wrong</h3>
-  <details><summary>The recorder quits at once in Gaming Mode</summary>
-    <p>Message: <code>failed to connect to the Wayland server</code>. Gaming Mode has no screen connection called <code>wayland-0</code>, it uses <code>gamescope-0</code>. The included <code>replay-run.sh</code> picks the right one. Run <code>bash install.sh</code> again to update it.</p></details>
-  <details><summary>Nothing was saved</summary>
-    <p>The recorder must be running. Check with <code>bash install.sh --status</code>. The save also fails if you save right after (re)starting, because the buffer is empty.</p></details>
-  <details><summary>I want to use controller buttons</summary>
-    <p>We tested this in Gaming Mode: no key and no gamepad reached a program reading <code>/dev/input</code>, even with Steam Input on. Use an icon, the terminal, or your phone through <a href="#hub" data-go="hub">Vibe Hub</a>.</p></details>
-
-  <h3>Undo</h3>
-  <div class="code"><pre><code>bash install.sh --remove
+  <details><summary>Troubleshooting &amp; Undo</summary>
+    <p>Check status: <code>bash install.sh --status</code> (should say <code>enabled</code> and <code>active</code>). Full check: <code>bash install.sh --doctor</code>.</p>
+    <div class="code"><pre><code>bash install.sh --remove
 bash ~/.local/share/instant-replay/shortcuts.sh --remove</code></pre><button class="copy" type="button">Copy</button></div>
-  <p>Your <code>.mp4</code> files stay.</p>
-  <div class="note"><p>If you also use Vibe Hub's own <b>Record</b> tab, use <b>its</b> installer for the recorder instead of this one. Running both starts two recorders.</p></div>
+    <p>Your saved <code>.mp4</code> clips are never deleted.</p>
+  </details>
+  <div class="note"><p>If you already use Vibe Hub's built-in <b>Record</b> tab, use Vibe Hub's recorder installer instead — running both starts two recorders.</p></div>
 </section>
 
-<!-- ============================ STEAM CLIPS ============================ -->
+<!-- ============================ 2. STEAM CLIPS ============================ -->
 <section class="panel" id="clips">
-  <p class="guide-tag">Guide 2</p>
+  <p class="guide-tag">Guide 2 · Bazzite</p>
   <h2>Steam clips to one folder</h2>
-  <p class="lead">Steam saves a clip as a folder of small video pieces, which phones and photo apps cannot open. This turns every new clip into <b>one normal <code>.mp4</code></b> in <code>~/Videos/Clips</code>, by itself, every couple of minutes. No re-encoding, so it is fast and loses no quality.</p>
-  <div class="badges"><span class="badge">Needs ffmpeg (Bazzite has it)</span><span class="badge ok">No root</span></div>
+  <p class="lead">Steam hides each game clip inside a folder of tiny broken pieces that phones can't play. This background timer stitches every new Steam clip into <b>one normal <code>.mp4</code></b> inside <code>~/Videos/Clips</code> every 2 minutes — instant, zero quality loss.</p>
+  <div class="badges"><span class="badge">Needs ffmpeg (built into Bazzite)</span><span class="badge ok">No root</span></div>
+
+  <div class="diagram">
+    <div class="diagram-cap"><span>Visual Guide — Automatic Clip Stitcher</span><span>Lossless (-c copy)</span></div>
+    <svg viewBox="0 0 740 120" role="img" aria-label="Steam clip fragments are joined with ffmpeg stream copy into a single MP4 named after the game.">
+      <rect x="14" y="20" width="210" height="78" rx="12" fill="#0b1d33" stroke="#ffb347" stroke-width="1.8"/>
+      <text x="119" y="45" text-anchor="middle" fill="#ffb347" font-size="12" font-weight="800">STEAM CLIP FOLDER</text>
+      <text x="119" y="66" text-anchor="middle" fill="#97b1ce" font-size="11">init-stream0.m4s</text>
+      <text x="119" y="83" text-anchor="middle" fill="#97b1ce" font-size="11">chunk-stream0-0001.m4s ...</text>
+
+      <line x1="224" y1="59" x2="278" y2="59" stroke="#4db3ff" stroke-width="2.2"/>
+      <polygon points="276,53 288,59 276,65" fill="#4db3ff"/>
+
+      <rect x="292" y="20" width="180" height="78" rx="12" fill="#0f2540" stroke="#4db3ff" stroke-width="2"/>
+      <text x="382" y="48" text-anchor="middle" fill="#4db3ff" font-size="12" font-weight="800">EVERY 2 MINUTES</text>
+      <text x="382" y="68" text-anchor="middle" fill="#e9f2fc" font-size="11.5">cat + ffmpeg -c copy</text>
+      <text x="382" y="85" text-anchor="middle" fill="#97b1ce" font-size="10.5">(no re-encoding, super fast)</text>
+
+      <line x1="472" y1="59" x2="526" y2="59" stroke="#46d19a" stroke-width="2.2"/>
+      <polygon points="524,53 536,59 524,65" fill="#46d19a"/>
+
+      <rect x="540" y="20" width="186" height="78" rx="12" fill="#0d2630" stroke="#46d19a" stroke-width="2"/>
+      <text x="633" y="47" text-anchor="middle" fill="#46d19a" font-size="12" font-weight="800">~/Videos/Clips/</text>
+      <text x="633" y="69" text-anchor="middle" fill="#e9f2fc" font-size="11">Game_20261227.mp4</text>
+      <text x="633" y="86" text-anchor="middle" fill="#97b1ce" font-size="10.5">Ready for phone &amp; Kodi</text>
+    </svg>
+  </div>
+
   <ol class="steps">
     <li><h3>Get the files</h3>
-      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/tutorials
-cd tutorials/steam-clips</code></pre><button class="copy" type="button">Copy</button></div></li>
+      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/Tutorials
+cd Tutorials/steam-clips</code></pre><button class="copy" type="button">Copy</button></div></li>
     <li><h3>Install</h3>
-      <p>It asks whether to <b>delete Steam's original clip folders</b> after the <code>.mp4</code> is made. The default is <b>no</b>: your originals are kept.</p>
-      <div class="code"><pre><code>bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
-      <p>To delete the originals without being asked:</p>
-      <div class="code"><pre><code>bash install.sh --delete-originals</code></pre><button class="copy" type="button">Copy</button></div></li>
-    <li><h3>Make a clip in Steam</h3>
-      <p>Use Steam's own clip button as usual. Within a couple of minutes a file like <code>Game_Name_20260101_120000.mp4</code> appears in <code>~/Videos/Clips</code>.</p>
-      <p>Want it now?</p>
+      <p>Keeps Steam's original folders by default (or add <code>--delete-originals</code> to auto-clean them after export):</p>
+      <div class="code"><pre><code>bash install.sh</code></pre><button class="copy" type="button">Copy</button></div></li>
+    <li><h3>Export right now (optional)</h3>
       <div class="code"><pre><code>bash install.sh --now</code></pre><button class="copy" type="button">Copy</button></div></li>
   </ol>
-  <div class="note"><p>A clip you delete is <b>not</b> made again. Steam may still be writing a clip, so one that changed in the last 45 seconds is skipped until the next round.</p></div>
-  <h3>If something goes wrong</h3>
-  <details><summary>No <code>.mp4</code> appears</summary>
-    <div class="code"><pre><code>bash install.sh --doctor</code></pre><button class="copy" type="button">Copy</button></div>
-    <p>It lists the clips Steam made, whether ffmpeg exists, and any clip that failed (a failed clip is tried again after 20 minutes).</p></details>
-  <h3>Undo</h3>
-  <div class="code"><pre><code>bash install.sh --remove</code></pre><button class="copy" type="button">Copy</button></div>
-  <p>Your <code>.mp4</code> files stay.</p>
+
+  <details class="nerd">
+    <summary><span class="nerd-pill">Nerds</span> How Steam Clip Exporter works under the hood</summary>
+    <ul>
+      <li>Installs <code>steam-clips-export.timer</code> (<code>OnUnitActiveSec=2min</code>) and <code>steam-clips-export.service</code> in <code>~/.config/systemd/user/</code>.</li>
+      <li><b>Why not <code>ffmpeg -i session.mpd</code>?</b> Steam's DASH manifest frequently fails with <i>"Error when loading first fragment"</i>. Instead, <code>export-clips.sh</code> concatenates <code>init-stream0.m4s + chunk-stream0-*.m4s</code> (video) and <code>stream1</code> (audio) with <code>cat</code>, then muxes them cleanly via <code>ffmpeg -c copy</code>.</li>
+      <li>Looks up the real game title from Steam's <code>appmanifest_&lt;appid&gt;.acf</code>, skips clips modified within the last 45 seconds (still being written), tracks exported IDs in <code>~/.local/state/steam-clips/done</code> so deleted <code>.mp4</code>s aren't recreated, and retries failed clips after 20 minutes.</li>
+    </ul>
+  </details>
+
+  <details><summary>Troubleshooting &amp; Undo</summary>
+    <p>Diagnose issues: <code>bash install.sh --doctor</code>. Uninstall (keeps your <code>.mp4</code> files):</p>
+    <div class="code"><pre><code>bash install.sh --remove</code></pre><button class="copy" type="button">Copy</button></div>
+  </details>
 </section>
 
-<!-- ============================ SYNC ============================ -->
+<!-- ============================ 3. SYNC ============================ -->
 <section class="panel" id="sync">
-  <p class="guide-tag">Guide 3</p>
+  <p class="guide-tag">Guide 3 · Bazzite + Phone</p>
   <h2>Sync clips to your phone</h2>
-  <p class="lead"><b>Resilio Sync</b> (free Home version) keeps a folder identical on two devices. Point it at <code>~/Videos/Clips</code> and every new clip shows up on your phone, with <b>no 100 MB limit</b> like Steam's share button. This guide installs it and starts it at boot, also in Gaming Mode.</p>
-  <ol class="steps">
-    <li><h3>Get the files</h3>
-      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/tutorials
-cd tutorials/sync</code></pre><button class="copy" type="button">Copy</button></div></li>
-    <li><h3>Install</h3>
-      <p>Downloads Resilio from its own website, runs it as a background service of your user, and turns on <i>linger</i> so it starts at boot. It may ask for your password once for that last part.</p>
-      <div class="code"><pre><code>bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
-      <p class="untested">The download link is <b>untested</b> from here. If the download fails, get the Linux x64 <code>.tar.gz</code> from Resilio's website by hand and run:</p>
-      <div class="code"><pre><code>bash install.sh --tarball ~/Downloads/resilio-sync_x64.tar.gz</code></pre><button class="copy" type="button">Copy</button></div></li>
-    <li><h3>Finish once, in Desktop mode</h3>
-      <p>Open this address in a browser on the laptop, create your Resilio account, and add the folder <code>~/Videos/Clips</code>:</p>
-      <div class="code"><pre><code>http://localhost:8888/gui/</code></pre><button class="copy" type="button">Copy</button></div>
-      <p>Then install <b>Resilio Sync</b> on your phone and connect it to that folder with the link or QR code Resilio shows.</p></li>
-    <li><h3>Check</h3>
-      <div class="code"><pre><code>bash install.sh --status</code></pre><button class="copy" type="button">Copy</button></div>
-      <p>It should print <code>enabled</code>, <code>active</code> and <code>Linger=yes</code>.</p></li>
-  </ol>
-  <div class="note"><p>Deleting a clip on one side can delete it on the other, depending on your Resilio folder settings. Check them before you clean up.</p></div>
-  <h3>Undo</h3>
-  <div class="code"><pre><code>bash install.sh --remove</code></pre><button class="copy" type="button">Copy</button></div>
-  <p>Your synced files stay.</p>
-</section>
+  <p class="lead"><b>Resilio Sync</b> (free Home edition) keeps <code>~/Videos/Clips</code> mirrored straight to your phone over your home Wi-Fi — <b>no 100 MB Steam share limit</b>, no cloud uploads, and starts automatically in Gaming Mode.</p>
 
-<!-- ============================ VIBE HUB ============================ -->
-<section class="panel" id="hub">
-  <p class="guide-tag">Guide 4</p>
-  <h2>Vibe Hub</h2>
-  <p class="lead">A small page that runs on your laptop. Open it on your phone and it lists every Git project in your <code>Documents/GitHub</code> folder with a <b>Pull</b> button each, so what you coded on your phone lands on the laptop. It only runs <code>git pull --ff-only</code>, so it never overwrites unsaved work.</p>
-  <div class="badges"><span class="badge">Needs git, Node.js 20+</span><span class="badge">Needs Tailscale on laptop and phone</span></div>
+  <div class="diagram">
+    <div class="diagram-cap"><span>Visual Guide — Direct Device-to-Device Sync</span><span>No file size limit</span></div>
+    <svg viewBox="0 0 740 110" role="img" aria-label="Clips in Videos/Clips sync directly from the laptop to the phone over Wi-Fi using Resilio Sync without any cloud server.">
+      <rect x="18" y="18" width="210" height="72" rx="14" fill="#0b1d33" stroke="#4db3ff" stroke-width="2"/>
+      <text x="123" y="46" text-anchor="middle" fill="#4db3ff" font-size="12.5" font-weight="800">LAPTOP FOLDER</text>
+      <text x="123" y="69" text-anchor="middle" fill="#e9f2fc" font-size="12">~/Videos/Clips</text>
+
+      <line x1="234" y1="54" x2="506" y2="54" stroke="#46d19a" stroke-width="2.6" stroke-dasharray="6 4"/>
+      <polygon points="502,48 514,54 502,60" fill="#46d19a"/>
+      <polygon points="238,48 226,54 238,60" fill="#46d19a"/>
+      <rect x="295" y="34" width="150" height="40" rx="20" fill="#0d2630" stroke="#46d19a" stroke-width="1.6"/>
+      <text x="370" y="59" text-anchor="middle" fill="#46d19a" font-size="11.5" font-weight="800">Wi-Fi P2P (Fast!)</text>
+
+      <rect x="518" y="18" width="204" height="72" rx="14" fill="#0b1d33" stroke="#46d19a" stroke-width="2"/>
+      <text x="620" y="46" text-anchor="middle" fill="#46d19a" font-size="12.5" font-weight="800">YOUR PHONE</text>
+      <text x="620" y="69" text-anchor="middle" fill="#e9f2fc" font-size="12">Resilio Sync → Gallery</text>
+    </svg>
+  </div>
+
   <ol class="steps">
-    <li><h3>Get the files and install</h3>
-      <p>On Bazzite, Node.js comes from Homebrew: <code>brew install node</code>. Then:</p>
-      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/tutorials
-cd tutorials/vibe-hub
+    <li><h3>Get the files &amp; install</h3>
+      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/Tutorials
+cd Tutorials/sync
 bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
-      <p>This downloads Vibe Hub, makes it <b>start with the laptop</b> (also in Gaming Mode), and puts a <b>Vibe Hub</b> icon on the desktop. It asks for your password once, to start before you log in.</p></li>
-    <li><h3>Open it on the laptop</h3>
-      <p>Click the <b>Vibe Hub</b> icon. It opens in the laptop's own browser, no Tailscale needed.</p></li>
-    <li><h3>Add your phone</h3>
-      <p>Install <b>Tailscale</b> on the phone and the laptop and sign in to the same account. In the Hub open <b>Settings, Phones</b> and follow the link or QR code to pair the phone.</p></li>
-    <li><h3>Update later</h3>
-      <p>Tap <b>Update &amp; restart</b> in the Hub, or run the install command again.</p></li>
+      <p class="untested">If the automatic download fails, grab the Linux x64 <code>.tar.gz</code> from Resilio's website and run <code>bash install.sh --tarball ~/Downloads/resilio-sync_x64.tar.gz</code>.</p></li>
+    <li><h3>Connect your phone once (Desktop mode)</h3>
+      <p>Open <code>http://localhost:8888/gui/</code> in your laptop browser, add <code>~/Videos/Clips</code>, then scan the QR code with the <b>Resilio Sync</b> app on your phone.</p></li>
+    <li><h3>Check that it runs at boot</h3>
+      <div class="code"><pre><code>bash install.sh --status</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>Look for <code>enabled</code>, <code>active</code>, and <code>Linger=yes</code>.</p></li>
   </ol>
-  <div class="warn"><p><b>Keep the pairing link secret.</b> It contains a key to your laptop. Do not post it or share a screenshot of the address bar. The page is reachable only over your Tailscale network, not from the open internet.</p></div>
-  <p class="untested">Tested on one laptop. The installer has not been run on other Linux systems.</p>
-  <h3>Undo</h3>
-  <div class="code"><pre><code>systemctl --user disable --now vibehub.service
-rm ~/.config/systemd/user/vibehub.service</code></pre><button class="copy" type="button">Copy</button></div>
-  <p>Then delete the <code>vibe-hub</code> folder and the desktop icon if you like.</p>
+
+  <details class="nerd">
+    <summary><span class="nerd-pill">Nerds</span> How Resilio Sync service works under the hood</summary>
+    <ul>
+      <li>Extracts <code>rslsync</code> into <code>~/.local/share/resilio-sync/</code> and registers <code>resilio-sync.service</code> running <code>rslsync --nodaemon</code> under your user session.</li>
+      <li>Calls <code>loginctl enable-linger $USER</code> so the user systemd instance starts at boot even inside Steam Gaming Mode without logging into KDE Plasma.</li>
+      <li>Web UI binds to <code>localhost:8888</code> only; transfers use BitTorrent-style chunked peer-to-peer over your local LAN first.</li>
+    </ul>
+  </details>
+
+  <details><summary>Undo</summary>
+    <div class="code"><pre><code>bash install.sh --remove</code></pre><button class="copy" type="button">Copy</button></div>
+  </details>
 </section>
 
-<!-- ============================ REMOTEPC ============================ -->
-<section class="panel" id="remotepc">
-  <p class="guide-tag">Guide 5</p>
-  <h2>RemotePc</h2>
-  <p class="lead"><b>Control a Windows PC from your phone</b>: lock it, turn the screen off, restart it, open Steam and start a game, change the volume. It is a separate project with its own installer.</p>
-  <div class="badges"><span class="badge warn">Windows only</span><span class="badge">Needs Tailscale on PC and phone</span></div>
+<!-- ============================ 4. REMOTETV (NEW!) ============================ -->
+<section class="panel" id="remotetv">
+  <p class="guide-tag">Guide 4 · Bazzite + Windows · New</p>
+  <h2>TV Auto-Wake, Volume &amp; Hourly Weather Brightness</h2>
+  <p class="lead">Plug your laptop into your TCL Fire TV and power it on. <b>RemoteTv</b> automatically wakes the TV, switches to your HDMI port, sets your volume, and adjusts screen brightness based on live weather &amp; sunset — then checks the weather every <b>1 hour</b> without annoying menu flashes.</p>
+  <div class="badges">
+    <span class="badge ok">Works on Bazzite &amp; Windows</span>
+    <span class="badge ok">ADB wake, HDMI &amp; volume verified on TCL Fire TV</span>
+    <span class="badge new">Hourly weather check</span>
+    <span class="badge">Zero cloud accounts</span>
+  </div>
+
+  <!-- DIAGRAM 1: BOOT-TO-TV FLOW -->
+  <div class="diagram">
+    <div class="diagram-cap"><span>Visual Guide 1 — What Happens When You Turn On Your Laptop</span><span>Only runs if HDMI is plugged in</span></div>
+    <svg viewBox="0 0 760 142" role="img" aria-label="Flowchart: Laptop boots, checks if HDMI cable is plugged in. If no, does nothing. If yes, connects over Wi-Fi ADB, wakes TV, switches to HDMI 3, sets volume to 30 percent, and sets brightness from weather.">
+      <rect x="10" y="34" width="112" height="62" rx="12" fill="#0b1d33" stroke="#4db3ff" stroke-width="2"/>
+      <text x="66" y="61" text-anchor="middle" fill="#4db3ff" font-size="11.5" font-weight="800">1. LAPTOP</text>
+      <text x="66" y="80" text-anchor="middle" fill="#e9f2fc" font-size="11.5">Boots up</text>
+
+      <line x1="122" y1="65" x2="152" y2="65" stroke="#4db3ff" stroke-width="2"/>
+      <polygon points="150,60 160,65 150,70" fill="#4db3ff"/>
+
+      <rect x="162" y="28" width="124" height="74" rx="14" fill="#17243b" stroke="#ffb347" stroke-width="2"/>
+      <text x="224" y="55" text-anchor="middle" fill="#ffb347" font-size="11.5" font-weight="800">2. HDMI IN?</text>
+      <text x="224" y="74" text-anchor="middle" fill="#e9f2fc" font-size="11">Cable connected?</text>
+      <text x="224" y="92" text-anchor="middle" fill="#97b1ce" font-size="10">No → skip silently</text>
+
+      <line x1="286" y1="65" x2="320" y2="65" stroke="#46d19a" stroke-width="2"/>
+      <polygon points="318,60 328,65 318,70" fill="#46d19a"/>
+      <text x="304" y="56" text-anchor="middle" fill="#46d19a" font-size="10" font-weight="800">YES</text>
+
+      <rect x="330" y="24" width="132" height="82" rx="12" fill="#0f2540" stroke="#46d19a" stroke-width="2"/>
+      <text x="396" y="48" text-anchor="middle" fill="#46d19a" font-size="11.5" font-weight="800">3. WAKE &amp; HDMI</text>
+      <text x="396" y="68" text-anchor="middle" fill="#e9f2fc" font-size="11">TV Power ON</text>
+      <text x="396" y="86" text-anchor="middle" fill="#97b1ce" font-size="10.5">Switch to HDMI 1–4</text>
+
+      <line x1="462" y1="65" x2="492" y2="65" stroke="#4db3ff" stroke-width="2"/>
+      <polygon points="490,60 500,65 490,70" fill="#4db3ff"/>
+
+      <rect x="502" y="24" width="112" height="82" rx="12" fill="#0f2540" stroke="#4db3ff" stroke-width="2"/>
+      <text x="558" y="48" text-anchor="middle" fill="#4db3ff" font-size="11.5" font-weight="800">4. VOLUME</text>
+      <text x="558" y="70" text-anchor="middle" fill="#e9f2fc" font-size="13" font-weight="800">30%</text>
+      <text x="558" y="89" text-anchor="middle" fill="#97b1ce" font-size="10">Your preset</text>
+
+      <line x1="614" y1="65" x2="640" y2="65" stroke="#7c6cff" stroke-width="2"/>
+      <polygon points="638,60 648,65 638,70" fill="#7c6cff"/>
+
+      <rect x="650" y="24" width="102" height="82" rx="12" fill="#171e3f" stroke="#7c6cff" stroke-width="2"/>
+      <text x="701" y="48" text-anchor="middle" fill="#a89cff" font-size="11" font-weight="800">5. WEATHER</text>
+      <text x="701" y="68" text-anchor="middle" fill="#e9f2fc" font-size="11">Backlight</text>
+      <text x="701" y="87" text-anchor="middle" fill="#97b1ce" font-size="10">+ Every 1h</text>
+    </svg>
+  </div>
+
+  <!-- DIAGRAM 2: WEATHER BRIGHTNESS BAR CHART -->
+  <div class="diagram">
+    <div class="diagram-cap"><span>Visual Guide 2 — Smart Hourly Weather &amp; Sunset Brightness</span><span>Open-Meteo (free, no key)</span></div>
+    <svg viewBox="0 0 740 185" role="img" aria-label="Bar chart showing TV backlight levels: Sunny day is 100 percent, Cloudy over 65 percent is 60 percent, Evening within 1 hour of sunset is 60 percent, and Night after sunset is 30 percent.">
+      <!-- Row 1: Sunny -->
+      <text x="16" y="34" fill="#e9f2fc" font-size="12.5" font-weight="700">Sunny Day</text>
+      <text x="16" y="50" fill="#97b1ce" font-size="10.5">Clouds &lt; 65%</text>
+      <rect x="170" y="22" width="460" height="26" rx="8" fill="#132944"/>
+      <rect x="170" y="22" width="460" height="26" rx="8" fill="#ffb347"/>
+      <text x="646" y="40" fill="#ffb347" font-size="13" font-weight="800">100%</text>
+
+      <!-- Row 2: Cloudy -->
+      <text x="16" y="80" fill="#e9f2fc" font-size="12.5" font-weight="700">Cloudy Day</text>
+      <text x="16" y="96" fill="#97b1ce" font-size="10.5">Clouds ≥ 65%</text>
+      <rect x="170" y="68" width="460" height="26" rx="8" fill="#132944"/>
+      <rect x="170" y="68" width="276" height="26" rx="8" fill="#4db3ff"/>
+      <text x="646" y="86" fill="#4db3ff" font-size="13" font-weight="800">60%</text>
+
+      <!-- Row 3: Evening -->
+      <text x="16" y="126" fill="#e9f2fc" font-size="12.5" font-weight="700">Evening</text>
+      <text x="16" y="142" fill="#97b1ce" font-size="10.5">≤ 60 min to sunset</text>
+      <rect x="170" y="114" width="460" height="26" rx="8" fill="#132944"/>
+      <rect x="170" y="114" width="276" height="26" rx="8" fill="#7c6cff"/>
+      <text x="646" y="132" fill="#a89cff" font-size="13" font-weight="800">60%</text>
+
+      <!-- Row 4: Night -->
+      <text x="16" y="170" fill="#e9f2fc" font-size="12.5" font-weight="700">Night</text>
+      <text x="16" y="183" fill="#97b1ce" font-size="10.5">After sunset</text>
+      <rect x="170" y="156" width="460" height="26" rx="8" fill="#132944"/>
+      <rect x="170" y="156" width="138" height="26" rx="8" fill="#46d19a"/>
+      <text x="646" y="174" fill="#46d19a" font-size="13" font-weight="800">30%</text>
+    </svg>
+    <p style="margin:10px 0 0;font-size:.9rem;color:var(--muted)"><b>No annoying flashes:</b> The hourly check remembers the last level it set. If it's still Night (30% → 30%), it does nothing at all.</p>
+  </div>
+
+  <h3>First: Turn on ADB on your Fire TV (1 minute, one-time)</h3>
   <ol class="steps">
-    <li><h3>Open its page</h3>
-      <p><a href="https://github.com/Aswinksanthosh/RemotePc" rel="noopener">github.com/Aswinksanthosh/RemotePc</a>. It has screenshots, a demo and the full steps.</p></li>
-    <li><h3>Install on the Windows PC</h3>
-      <p>Download or clone the project and double-click <code>Install.cmd</code>. Follow its README for pairing your phone and setting a PIN.</p></li>
+    <li><h3>Unlock Developer Options on the TV</h3>
+      <p>On your Fire TV go to <b>Settings → My Fire TV → About</b>, select your TV's name and press <b>OK 7 times</b> until it says <i>You are already a developer</i>.</p></li>
+    <li><h3>Enable ADB Debugging &amp; note your TV's IP</h3>
+      <p>Go back one screen to <b>Developer Options → ADB Debugging → ON</b>. Then check <b>About → Network</b> and write down the <b>IP Address</b> (like <code>192.168.1.50</code>).</p></li>
   </ol>
-  <div class="note"><p>On a Bazzite laptop you do not need this. Use <a href="#replay" data-go="replay">Instant replay</a> and <a href="#hub" data-go="hub">Vibe Hub</a> instead.</p></div>
+
+  <h3>Now pick your OS:</h3>
+  <div class="split">
+    <div class="split-box">
+      <h3>Option A: Bazzite (Linux)</h3>
+      <p>Installs both <code>remotetv-wake.service</code> (boot) and <code>remotetv-weather.timer</code> (every 1 hour).</p>
+      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/RemoteTv
+cd RemoteTv
+which adb || brew install android-platform-tools
+bash linux/tv-wake-install.sh &lt;TV_IP&gt; 3 30 &lt;LAT&gt; &lt;LON&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>Example: <code>bash linux/tv-wake-install.sh 192.168.1.50 3 30 40.00 -70.00</code> (HDMI 3, Volume 30%, city lat/lon).</p>
+      <p>Test right away:</p>
+      <div class="code"><pre><code>bash linux/tv-wake-install.sh --test</code></pre><button class="copy" type="button">Copy</button></div>
+    </div>
+
+    <div class="split-box">
+      <h3>Option B: Windows 11</h3>
+      <p>Creates both <code>RemoteTv-Wake</code> (sign-in) and <code>RemoteTv-Weather</code> (every 1 hour). Auto-installs ADB via <code>winget</code> if missing.</p>
+      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/RemoteTv</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>Open the <code>RemoteTv</code> folder and double-click <b><code>Setup-TV-Wake.cmd</code></b>. Answer the 5 prompts (TV IP, HDMI 1–4, Volume 0–100, City Latitude &amp; Longitude) and tick <b>Always allow</b> on your TV screen.</p>
+      <p class="untested">Windows WMI HDMI check &amp; scheduled tasks are <b>untested</b> on real Windows hardware yet (tested with mocks on Linux).</p>
+    </div>
+  </div>
+
+  <details class="nerd">
+    <summary><span class="nerd-pill">Nerds</span> How RemoteTv Auto-Wake &amp; Hourly Weather work under the hood</summary>
+    <ul>
+      <li><b>HDMI cable detection:</b> On Linux/Bazzite, reads <code>/sys/class/drm/card*-HDMI-*/status</code> for <code>connected</code>. On Windows, queries WMI (<code>root\wmi</code> → <code>WmiMonitorConnectionParams</code> where <code>Active</code> and <code>VideoOutputTechnology == 5</code>). If no HDMI display is attached, it exits immediately.</li>
+      <li><b>ADB control sequence (verified on TCL 55Q550F-CA / Fire OS 8):</b>
+        <ul>
+          <li>Wake screen: <code>adb -s &lt;IP&gt;:5555 shell input keyevent 224</code></li>
+          <li>Switch HDMI 1–4: <code>keyevent 243</code> (HDMI 1), <code>244</code> (HDMI 2), <code>245</code> (HDMI 3), <code>246</code> (HDMI 4)</li>
+          <li>Set volume directly (0–100): <code>cmd media_session volume --stream 3 --set &lt;0-100&gt;</code></li>
+          <li>Set Picture Backlight: sends Settings (<code>176</code>) → Down×2 + OK (<code>20 20 23</code>) → Down×2 + Left×100 + Right×target + Back×3 in 25-key chunks (Fire OS blocks silent picture-mode broadcasts for uid 2000).</li>
+        </ul>
+      </li>
+      <li><b>Hourly weather deduplication:</b> Calls Open-Meteo (<code>current=cloud_cover,is_day&amp;daily=sunset</code>), saves the applied level in <code>tv-brightness.state</code>, and on each hourly <code>--brightness-only</code> run skips ADB completely if the target level hasn't changed.</li>
+      <li><b>Private config:</b> Your TV IP and coordinates are stored ONLY locally in <code>~/.config/remotetv/tv-wake.env</code> (Linux) or <code>~/.remotetv/tv-wake.json</code> (Windows), mode <code>600</code>, never committed to GitHub.</li>
+    </ul>
+  </details>
+
+  <details><summary>Troubleshooting ("unauthorized" / no TV popup) &amp; Undo</summary>
+    <p><b>No "Allow USB debugging" popup on Fire TV?</b> Fire OS 8 sometimes hides the popup after standby. Restart the TV once via <b>Settings → My Fire TV → Restart</b>, wait for the Home screen, then run <code>adb connect &lt;TV_IP&gt;:5555</code> — the Allow box pops up immediately.</p>
+    <p><b>Undo on Bazzite:</b> <code>bash linux/tv-wake-install.sh --remove</code><br><b>Undo on Windows:</b> <code>node bin/tv-wake.mjs --remove</code></p>
+  </details>
+</section>
+
+<!-- ============================ 5. VIBE HUB ============================ -->
+<section class="panel" id="hub">
+  <p class="guide-tag">Guide 5 · Bazzite + Windows + Phone</p>
+  <h2>Vibe Hub (Phone Control Center)</h2>
+  <p class="lead">A private web page running on your laptop that you open on your phone over Tailscale: pull GitHub projects with one tap, save instant replays, control laptop power &amp; charge limits, switch Windows/Bazzite boot default, and run quick console commands.</p>
+  <div class="badges"><span class="badge">Needs git, Node.js 20+</span><span class="badge">Needs Tailscale on laptop &amp; phone</span></div>
+
+  <div class="diagram">
+    <div class="diagram-cap"><span>Visual Guide — One Phone Page for Everything</span><span>Tailscale encrypted tunnel</span></div>
+    <svg viewBox="0 0 740 130" role="img" aria-label="Phone connects over Tailscale to Vibe Hub on port 8800, which controls Git pulls, Instant Replay, Power and Charge Limit, Boot Menu, and Console.">
+      <rect x="14" y="26" width="146" height="76" rx="14" fill="#0b1d33" stroke="#4db3ff" stroke-width="2"/>
+      <text x="87" y="56" text-anchor="middle" fill="#4db3ff" font-size="12" font-weight="800">PHONE BROWSER</text>
+      <text x="87" y="78" text-anchor="middle" fill="#97b1ce" font-size="11">Paired via QR key</text>
+
+      <line x1="160" y1="64" x2="226" y2="64" stroke="#4db3ff" stroke-width="2.2"/>
+      <polygon points="224,58 236,64 224,70" fill="#4db3ff"/>
+      <text x="194" y="54" text-anchor="middle" fill="#4db3ff" font-size="10.5" font-weight="700">Tailscale</text>
+
+      <rect x="240" y="22" width="150" height="84" rx="14" fill="#0f2540" stroke="#7c6cff" stroke-width="2"/>
+      <text x="315" y="52" text-anchor="middle" fill="#a89cff" font-size="12.5" font-weight="800">VIBE HUB</text>
+      <text x="315" y="72" text-anchor="middle" fill="#e9f2fc" font-size="11">Port 8800 (local)</text>
+      <text x="315" y="90" text-anchor="middle" fill="#97b1ce" font-size="10">Fixed safe actions</text>
+
+      <line x1="390" y1="64" x2="438" y2="64" stroke="#46d19a" stroke-width="2"/>
+      <polygon points="436,58 448,64 436,70" fill="#46d19a"/>
+
+      <rect x="452" y="10" width="274" height="108" rx="14" fill="#0d2630" stroke="#46d19a" stroke-width="1.8"/>
+      <text x="470" y="34" fill="#46d19a" font-size="11.5" font-weight="800">• Code:</text><text x="530" y="34" fill="#e9f2fc" font-size="11.5">git pull --ff-only per repo</text>
+      <text x="470" y="56" fill="#46d19a" font-size="11.5" font-weight="800">• Record:</text><text x="540" y="56" fill="#e9f2fc" font-size="11.5">30s / 1m / 5m / 10m + Timer</text>
+      <text x="470" y="78" fill="#46d19a" font-size="11.5" font-weight="800">• Power:</text><text x="535" y="78" fill="#e9f2fc" font-size="11.5">Sleep, mode, battery limit</text>
+      <text x="470" y="100" fill="#46d19a" font-size="11.5" font-weight="800">• Boot:</text><text x="526" y="100" fill="#e9f2fc" font-size="11.5">Switch Windows / Bazzite</text>
+    </svg>
+  </div>
+
+  <ol class="steps">
+    <li><h3>Install Node.js &amp; Vibe Hub (Bazzite)</h3>
+      <p>On Bazzite, install Node via Homebrew if you don't have it: <code>brew install node</code>. Then:</p>
+      <div class="code"><pre><code>git clone https://github.com/Aswinksanthosh/Tutorials
+cd Tutorials/vibe-hub
+bash install.sh</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>Starts Vibe Hub automatically at boot (even in Gaming Mode) and puts a <b>Vibe Hub</b> icon on your desktop.</p></li>
+    <li><h3>Pair your phone</h3>
+      <p>Install <b>Tailscale</b> on both laptop and phone (same account). Open Vibe Hub on the laptop, go to <b>Settings → Phones</b>, and scan the QR code.</p></li>
+    <li><h3>Update anytime</h3>
+      <p>Tap <b>Update &amp; restart</b> in the Hub on your phone.</p></li>
+  </ol>
+
+  <details class="nerd">
+    <summary><span class="nerd-pill">Nerds</span> How Vibe Hub works under the hood</summary>
+    <ul>
+      <li>Plain Node.js HTTP server (zero npm dependencies) listening on port <code>8800</code>, allowing only loopback (<code>127.0.0.1</code>) and Tailscale CGNAT (<code>100.64.0.0/10</code>) clients with a valid paired key.</li>
+      <li>Every phone button maps to a strict server-side allow-list (never raw shell injection from URL params). Project updates run <code>git pull --ff-only</code> so uncommitted work is never overwritten.</li>
+      <li>Self-updating exits with code <code>75</code>, which triggers systemd's <code>Restart=on-failure</code> to boot cleanly into the new code.</li>
+    </ul>
+  </details>
+
+  <div class="warn"><p><b>Keep the pairing link secret.</b> It holds the access key to your laptop.</p></div>
+  <details><summary>Undo</summary>
+    <div class="code"><pre><code>systemctl --user disable --now vibehub.service
+rm ~/.config/systemd/user/vibehub.service</code></pre><button class="copy" type="button">Copy</button></div>
+  </details>
+</section>
+
+<!-- ============================ 6. REMOTEPC ============================ -->
+<section class="panel" id="remotepc">
+  <p class="guide-tag">Guide 6 · Windows Only</p>
+  <h2>RemotePc</h2>
+  <p class="lead">Control a <b>Windows 11</b> PC from your phone: lock, screen off, sleep, restart, adjust volume, and launch Steam games. Lives in its own repository with a one-click Windows installer.</p>
+  <div class="badges"><span class="badge warn">Windows only</span><span class="badge">Needs Tailscale on PC &amp; phone</span></div>
+
+  <ol class="steps">
+    <li><h3>Clone or download RemotePc</h3>
+      <p>Open <a href="https://github.com/Aswinksanthosh/RemotePc" rel="noopener">github.com/Aswinksanthosh/RemotePc</a> (includes screenshots and an interactive demo).</p></li>
+    <li><h3>Run the installer</h3>
+      <p>Double-click <b><code>Install.cmd</code></b> on your Windows PC and scan the QR code on your phone.</p></li>
+  </ol>
+
+  <details class="nerd">
+    <summary><span class="nerd-pill">Nerds</span> How RemotePc works under the hood</summary>
+    <ul>
+      <li><code>Install.cmd</code> adds a Windows Firewall rule scoped strictly to Tailscale's <code>100.64.0.0/10</code> subnet and creates a hidden sign-in scheduled task that keeps the Node.js server alive.</li>
+      <li>Uses QR pairing + optional PIN lockout (locks out after 5 wrong attempts) with fixed allow-listed Windows power/audio/Steam actions.</li>
+    </ul>
+  </details>
+  <div class="note"><p>On Bazzite you don't need RemotePc — <a href="#hub" data-go="hub">Vibe Hub</a> already includes Linux laptop controls.</p></div>
+</section>
+
+<!-- ============================ 7. COUCH MOVIES (NEW!) ============================ -->
+<section class="panel" id="movies">
+  <p class="guide-tag">Guide 7 · Bazzite · New</p>
+  <h2>Couch Movies with Kodi</h2>
+  <p class="lead">Want to watch downloaded movies or clips on your TV using just your game controller? Install <b>Kodi</b>, add it to Steam Gaming Mode, and point it at your <code>Videos</code> folder.</p>
+  <div class="badges"><span class="badge ok">Controller friendly</span><span class="badge ok">Works in Gaming Mode</span><span class="badge">Flatpak</span></div>
+
+  <div class="diagram">
+    <div class="diagram-cap"><span>Visual Guide — Simple Couch Media Setup</span><span>100% controller navigation</span></div>
+    <svg viewBox="0 0 740 112" role="img" aria-label="Save videos into your Home Videos folder, open Kodi from Steam Gaming Mode, and watch full screen on your TV with a controller.">
+      <rect x="16" y="20" width="205" height="72" rx="14" fill="#0b1d33" stroke="#4db3ff" stroke-width="2"/>
+      <text x="118" y="48" text-anchor="middle" fill="#4db3ff" font-size="12" font-weight="800">1. SAVE VIDEO</text>
+      <text x="118" y="70" text-anchor="middle" fill="#e9f2fc" font-size="11.5">Put files in ~/Videos</text>
+
+      <line x1="221" y1="56" x2="262" y2="56" stroke="#4db3ff" stroke-width="2.2"/>
+      <polygon points="260,50 272,56 260,62" fill="#4db3ff"/>
+
+      <rect x="276" y="20" width="200" height="72" rx="14" fill="#0f2540" stroke="#7c6cff" stroke-width="2"/>
+      <text x="376" y="48" text-anchor="middle" fill="#a89cff" font-size="12" font-weight="800">2. OPEN KODI</text>
+      <text x="376" y="70" text-anchor="middle" fill="#e9f2fc" font-size="11.5">Right inside Gaming Mode</text>
+
+      <line x1="476" y1="56" x2="517" y2="56" stroke="#46d19a" stroke-width="2.2"/>
+      <polygon points="515,50 527,56 515,62" fill="#46d19a"/>
+
+      <rect x="531" y="20" width="193" height="72" rx="14" fill="#0d2630" stroke="#46d19a" stroke-width="2"/>
+      <text x="627" y="48" text-anchor="middle" fill="#46d19a" font-size="12" font-weight="800">3. WATCH ON TV</text>
+      <text x="627" y="70" text-anchor="middle" fill="#e9f2fc" font-size="11.5">Full screen + Controller</text>
+    </svg>
+  </div>
+
+  <ol class="steps">
+    <li><h3>Install Kodi on Bazzite</h3>
+      <div class="code"><pre><code>flatpak install -y flathub tv.kodi.Kodi</code></pre><button class="copy" type="button">Copy</button></div></li>
+    <li><h3>Add Kodi to Steam (so it opens in Gaming Mode)</h3>
+      <p>In Desktop mode, open <b>Steam → Games → Add a Non-Steam Game to My Library → tick Kodi → Add Selected Programs</b>. Now Kodi shows up right next to your games in Gaming Mode.</p></li>
+    <li><h3>Add your Videos folder inside Kodi (don't click <code>bazzite</code>!)</h3>
+      <p>In Kodi go to <b>Videos → Files → + Add videos... → Browse → Home folder → Videos → OK → OK</b>. Now any video you save in <code>~/Videos</code> (including clips!) shows up right away.</p></li>
+  </ol>
+
+  <details class="nerd">
+    <summary><span class="nerd-pill">Nerds</span> How Kodi Flatpak permissions work on Bazzite</summary>
+    <ul>
+      <li>Kodi's Flatpak ships with built-in permission to read <code>xdg-videos</code> (<code>~/Videos</code>), <code>xdg-music</code>, <code>xdg-pictures</code>, and external drives under <code>/media</code> and <code>/run/media</code> — but it is sandboxed away from other Flatpak apps' private folders (like <code>~/.var/app/...</code>).</li>
+      <li>Clicking the drive named <code>bazzite</code> inside Kodi opens the system root/<code>/etc</code> tree rather than your home folder — always use <b>+ Add videos... → Browse → Home folder → Videos</b>.</li>
+      <li>If Kodi ever gets stuck running in the background and won't reopen, kill it cleanly with <code>flatpak kill tv.kodi.Kodi</code>.</li>
+    </ul>
+  </details>
 </section>
 </main>
 </div>
 
-<footer>MIT licence. Tested on one Bazzite laptop; your hardware may differ. <a href="https://github.com/Aswinksanthosh/tutorials" rel="noopener">Source on GitHub</a>.</footer>
+<footer>MIT licence. Tested on one Bazzite laptop (Nvidia) &amp; Windows 11; your hardware may differ. <a href="https://github.com/Aswinksanthosh/Tutorials" rel="noopener">Source on GitHub</a>.</footer>
 
 <button id="totop" type="button" aria-label="Back to top">&#8593;</button>
 <script>
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
-  var IDS = ['replay', 'clips', 'sync', 'hub', 'remotepc'];
-  var NAMES = { replay: 'Instant replay', clips: 'Steam clips', sync: 'Sync to phone', hub: 'Vibe Hub', remotepc: 'RemotePc' };
-  var KEY = 'tutorials-pick';
+  var IDS = ['replay', 'clips', 'sync', 'remotetv', 'hub', 'remotepc', 'movies'];
+  var NAMES = {
+    replay: 'Instant replay',
+    clips: 'Steam clips',
+    sync: 'Sync to phone',
+    remotetv: 'TV Auto-Wake (RemoteTv)',
+    hub: 'Vibe Hub',
+    remotepc: 'RemotePc',
+    movies: 'Couch Movies (Kodi)'
+  };
+  var KEY = 'tutorials-pick-v2';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var boxes = $$('input[name="pick"]');
@@ -368,12 +752,19 @@ rm ~/.config/systemd/user/vibehub.service</code></pre><button class="copy" type=
     IDS.forEach(function (id) {
       if (chosen.indexOf(id) >= 0 && linux[id]) { lines.push('bash ' + linux[id] + '/install.sh   # ' + NAMES[id]); any = true; }
     });
+    if (chosen.indexOf('movies') >= 0) {
+      lines.push('flatpak install -y flathub tv.kodi.Kodi   # ' + NAMES.movies);
+      any = true;
+    }
+    var extras = [];
+    if (chosen.indexOf('remotetv') >= 0) extras.push('RemoteTv (see Guide 4 below)');
+    if (chosen.indexOf('remotepc') >= 0) extras.push('RemotePc on Windows (see Guide 6 below)');
     var note = $('#yournote');
-    if (!any) lines = ['# Nothing to install on Linux with this choice.'];
+    if (!any) lines = ['# Follow the standalone guides ticked below.'];
     $('#yourcmd').textContent = lines.join('\n');
-    note.textContent = chosen.indexOf('remotepc') >= 0
-      ? 'RemotePc is installed on a Windows PC: open its guide below. Each install asks before it changes anything.'
-      : (any ? 'Each install asks before it changes anything.' : 'Tick at least one guide above.');
+    note.textContent = extras.length
+      ? 'Also installed separately: ' + extras.join(' and ') + '. Each Linux script asks before changing anything.'
+      : (any ? 'Each script asks before changing anything.' : 'Tick at least one guide above.');
   }
 
   function apply(scrollTo) {
@@ -399,7 +790,6 @@ rm ~/.config/systemd/user/vibehub.service</code></pre><button class="copy" type=
   $('#picknone').addEventListener('click', function () { setChosen([]); });
   $('#showall').addEventListener('click', function () { setChosen(IDS); });
 
-  // a link to a guide that is hidden brings that guide back
   function reveal(hash) {
     var id = (hash || '').replace('#', '');
     if (IDS.indexOf(id) >= 0 && chosen.indexOf(id) < 0) { chosen.push(id); save(); apply(id); return true; }
@@ -418,7 +808,6 @@ rm ~/.config/systemd/user/vibehub.service</code></pre><button class="copy" type=
     if (first && !first.hidden) first.scrollIntoView();
   }
 
-  // highlight the guide being read
   var current = null;
   function mark(id) {
     if (id === current) return; current = id;
@@ -436,11 +825,10 @@ rm ~/.config/systemd/user/vibehub.service</code></pre><button class="copy" type=
   }
   mark('start');
 
-  var top = $('#totop');
-  window.addEventListener('scroll', function () { top.classList.toggle('on', window.scrollY > 700); }, { passive: true });
-  top.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  var topBtn = $('#totop');
+  window.addEventListener('scroll', function () { topBtn.classList.toggle('on', window.scrollY > 700); }, { passive: true });
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
 
-  // copy buttons: the clipboard may be blocked on plain http pages, so there is a fallback that selects the text
   function fallbackCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';

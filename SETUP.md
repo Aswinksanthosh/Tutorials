@@ -9,6 +9,7 @@ Commands go in a terminal (Konsole on Bazzite).
 | [replay/](replay/) | Keeps the last 5 or 10 minutes of the screen, saves them as one `.mp4` | Flatpak (built into Bazzite) | `bash replay/install.sh` |
 | [steam-clips/](steam-clips/) | Turns Steam's clip folders into plain `.mp4` files in one folder | ffmpeg | `bash steam-clips/install.sh` |
 | [sync/](sync/) | Resilio Sync: clips appear on your phone, starts at boot | curl | `bash sync/install.sh` |
+| [remotetv/](remotetv/) | Auto-wake TV on HDMI boot, switch port, set volume & hourly weather brightness (Bazzite + Windows) | ADB, Node.js | see its README |
 | [vibe-hub/](vibe-hub/) | A page on your phone with a Pull button per code project | git, Node.js 20+, Tailscale | `bash vibe-hub/install.sh` |
 | [remotepc/](remotepc/) | Control a **Windows** PC from your phone (its own project) | Windows, Tailscale | see its README |
 

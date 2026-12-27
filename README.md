@@ -13,8 +13,10 @@ Or open [SETUP.md](SETUP.md) here on GitHub.
 | Instant replay | [https://aswinksanthosh.github.io/Tutorials/#replay](https://aswinksanthosh.github.io/Tutorials/#replay) |
 | Steam clips to one folder | [https://aswinksanthosh.github.io/Tutorials/#clips](https://aswinksanthosh.github.io/Tutorials/#clips) |
 | Sync clips to your phone | [https://aswinksanthosh.github.io/Tutorials/#sync](https://aswinksanthosh.github.io/Tutorials/#sync) |
+| TV auto-wake & weather brightness (`RemoteTv`) | [https://aswinksanthosh.github.io/Tutorials/#remotetv](https://aswinksanthosh.github.io/Tutorials/#remotetv) |
 | Vibe Hub | [https://aswinksanthosh.github.io/Tutorials/#hub](https://aswinksanthosh.github.io/Tutorials/#hub) |
 | RemotePc (Windows) | [https://aswinksanthosh.github.io/Tutorials/#remotepc](https://aswinksanthosh.github.io/Tutorials/#remotepc) |
+| Couch movies (Kodi on Bazzite) | [https://aswinksanthosh.github.io/Tutorials/#movies](https://aswinksanthosh.github.io/Tutorials/#movies) |
 
 Install everything, with a yes/no question for each part:
 
